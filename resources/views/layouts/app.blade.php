@@ -38,7 +38,6 @@
         'resources/assets/js/app.js',
     ])
 
-    {{-- @include('google_analytics') --}}
 
 </head>
 <body>

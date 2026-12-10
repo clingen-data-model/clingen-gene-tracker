@@ -5,7 +5,6 @@ return [
     'env' => env('APP_ENV', 'production'),
     'container_role' => env('CONTAINER_ROLE', null),
     'debug' => env('APP_DEBUG', false),
-    'storage_path' => env('APP_STORAGE_PATH'),
     'url' => env('APP_URL', 'http://localhost'),
     'timezone' => 'UTC',
     'locale' => 'en',
@@ -15,7 +14,6 @@ return [
     'omim_key' => env('OMIM_API_KEY'),
     'affiliations_api_url' => env('AFFILIATIONS_API_URL'),
     'affiliations_api_key' => env('AFFILIATIONS_API_KEY'),
-    'omim_cache_life' => 20 * 60,
     'url_scheme' => env('URL_SCHEME', null),
     'providers' => [
         /*
@@ -99,7 +97,6 @@ return [
         'View' => Illuminate\Support\Facades\View::class,
     ],
 
-    'google_analytics_id' => env('GOOGLE_ANALYTICS_ID', null),
     'transfers_enabled' => env('TRANSFERS_ENABLED', false),
     'send-to-gci-enabled' => env('SEND_TO_GCI_ENABLED', false)
 ];
