@@ -20,7 +20,6 @@ _ide_helper.php
 .github
 .gitignore
 .styleci.yml
-.env.dusk.local
 .oauth-public.key
 .oauth-private.key
 .php_cs.cache
