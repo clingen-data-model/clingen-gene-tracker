@@ -18,10 +18,6 @@ use App\Http\Controllers\Admin\ReadOnlyLogViewerController;
 
 Route::get('/org-chart', 'Api\OrgChartController@index');
 
-Route::group(['middleware' => ['auth']], function () {
-    Route::get('auth/timeout-test', 'Api\TimeoutTestController@index');
-});
-
 Route::group(['middleware' => 'auth'], function () {
     Route::get('/', 'MainController@index');
     Route::get('/home', 'MainController@index');

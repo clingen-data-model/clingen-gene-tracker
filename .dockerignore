@@ -29,7 +29,6 @@ _ide_helper.php
 kafka-auth
 phpunit.result.cache
 phpunit.xml
-Profiling
 ruleset.xml
 tests/*
 docker-compose*
