@@ -60,7 +60,7 @@ Route::middleware(['auth:api'])->group(function () {
 
     Route::get('/features', [FeaturesController::class, 'index']);
 
-    Route::resource('/expert-panels', ExpertPanelController::class);
+    Route::resource('/expert-panels', ExpertPanelController::class)->only(['index', 'show']);
 
     // Archived curations
     Route::patch('/curations/{curation}/archive', [CurationController::class, 'archive']);

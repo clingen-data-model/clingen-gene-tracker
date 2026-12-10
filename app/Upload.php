@@ -59,15 +59,4 @@ class Upload extends Model
             return $query->where('curation_id', $user->id);
         }
     }
-
-    public function scopeWithCategory($query, $category)
-    {
-        if (is_int($category)) {
-            return $query->where('category_id', $category);
-        }
-
-        if (is_object($category) && get_class($category) == UploadCategory::class) {
-            return $query->where('category_id', $category->id);
-        }
-    }
 }

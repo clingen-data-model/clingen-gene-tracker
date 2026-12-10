@@ -10,9 +10,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Eloquent Model: 'Affiliation'
- *
- * @property string $descriptiveName
- * @property string $descriptiveShortName
  */
 class Affiliation extends Model
 {
@@ -57,18 +54,4 @@ class Affiliation extends Model
     {
         return static::where('clingen_id', $clingenId)->first();
     }
-    
-
-    public function getDescriptiveNameAttribute()
-    {
-        $typeName = $this->type->name ?? '';
-        return trim($this->name . ($typeName ? ' ' . strtoupper($typeName) : ''));
-    }
-
-    public function getDescriptiveShortNameAttribute()
-    {
-        $typeName = $this->type->name ?? '';
-        return trim($this->short_name . ($typeName ? ' ' . strtoupper($typeName) : ''));
-    }
-
 }

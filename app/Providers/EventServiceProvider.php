@@ -18,9 +18,6 @@ class EventServiceProvider extends ServiceProvider
      * @var array
      */
     protected $listen = [
-        \App\Events\Event::class => [
-            \App\Listeners\EventListener::class,
-        ],
         \App\Events\User\Created::class => [
             \App\Listeners\SendWelcomeEmail::class,
         ],
@@ -49,7 +46,6 @@ class EventServiceProvider extends ServiceProvider
         ],
 
         \App\Events\Genes\GeneSymbolChanged::class => [
-            \App\Listeners\Genes\UpdateCurations::class,
             \App\Listeners\Genes\NotifyGeneSymbolChanged::class
         ],
         \App\Events\Phenotypes\OmimRemovedPhenotype::class => [
@@ -59,9 +55,6 @@ class EventServiceProvider extends ServiceProvider
         \App\Events\Phenotypes\OmimMovedPhenotype::class => [
             \App\Listeners\Curations\UpdateLinkedPhenotype::class,
             \App\Listeners\SendPhenotypeMovedNotification::class
-        ],
-        \App\Events\Phenotypes\PhenotypeNameChanged::class => [
-            \App\Listeners\SendPhenotypeNameChangedNotification::class
         ],
         \App\Events\Phenotypes\PhenotypeAddedForGene::class => [
             NotifyPhenotypeAdded::class

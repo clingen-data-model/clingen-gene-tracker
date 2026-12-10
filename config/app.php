@@ -17,7 +17,6 @@ return [
     'affiliations_api_key' => env('AFFILIATIONS_API_KEY'),
     'omim_cache_life' => 20 * 60,
     'url_scheme' => env('URL_SCHEME', null),
-    'log_debug' => env('LOG_DEBUG', false),
     'providers' => [
         /*
          * Laravel Framework Service Providers...
@@ -55,7 +54,6 @@ return [
         App\Providers\ComposerServiceProvider::class,
         App\Providers\AppServiceProvider::class,
         App\Providers\AuthServiceProvider::class,
-        // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         // App\Providers\HorizonServiceProvider::class,
         App\Providers\RouteServiceProvider::class,

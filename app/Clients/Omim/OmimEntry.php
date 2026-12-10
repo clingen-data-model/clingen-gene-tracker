@@ -112,10 +112,4 @@ class OmimEntry implements OmimEntryContract
     public function isValid()
     {
         return count($this->getPhenotypeMapList()) > 0;
-    }
-
-    public function isInvalid()
-    {
-        return count($this->getPhenotypeMapList()) < 1;
-    }
-}
+    }}
