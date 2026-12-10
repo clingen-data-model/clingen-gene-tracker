@@ -2,7 +2,9 @@ import { execFileSync } from 'node:child_process'
 import { expect, test } from '@playwright/test'
 
 function cleanFixture() {
-    execFileSync('php', ['tests/e2e/support/cleanup-created-user.php'], {
+    // E2E_PHP lets the compose runner execute PHP inside the e2e container.
+    const [php, ...phpArgs] = (process.env.E2E_PHP || 'php').split(' ')
+    execFileSync(php, [...phpArgs, 'tests/e2e/support/cleanup-created-user.php'], {
         env: { ...process.env, APP_ENV: 'testing', DB_CONNECTION: 'testing', DB_DATABASE_TEST: 'genetracker_e2e' },
         stdio: 'pipe', windowsHide: true,
     })
