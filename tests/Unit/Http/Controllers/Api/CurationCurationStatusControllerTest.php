@@ -42,7 +42,7 @@ class CurationCurationStatusControllerTest extends TestCase
         $this->user = factory(User::class)->create();
 
         $this->curation = factory(Curation::class)->make();
-        $this->curation->created_at = '1977-01-01';
+        $this->curation->created_at = '2021-01-01';
         $this->curation->save();
 
         $curationStatuses = CurationStatus::find([2, 3])->keyBy('id');
@@ -51,7 +51,7 @@ class CurationCurationStatusControllerTest extends TestCase
             AddStatus::dispatchSync(
                 $this->curation,
                 $curationStatuses->get($statusId),
-                '1977-01-01'
+                '2021-01-01'
             );
         }
 
@@ -71,7 +71,7 @@ class CurationCurationStatusControllerTest extends TestCase
         Carbon::setTestNow(Carbon::tomorrow());
         $response = $this->json('POST', '/api/curations/'.$this->curation->id.'/statuses/', [
                 'curation_status_id' => 4,
-                'status_date' => '1977-09-16'
+                'status_date' => '2021-09-16'
             ])
             ->assertStatus(200);
 
@@ -79,7 +79,7 @@ class CurationCurationStatusControllerTest extends TestCase
         
         $curation = $this->curation->fresh();
         $status = $curation->statuses->firstWhere('id', 4);
-        $this->assertEquals('1977-09-16', $status->pivot->status_date->format('Y-m-d'));
+        $this->assertEquals('2021-09-16', $status->pivot->status_date->format('Y-m-d'));
     }
 
     public function test_validates_create_data()
@@ -93,7 +93,7 @@ class CurationCurationStatusControllerTest extends TestCase
 
         $this->json('POST', '/api/curations/'.$this->curation->id.'/statuses/', [
             'curation_status_id' => 1,
-            'status_date' => '09/16/1988'
+            'status_date' => '09/16/2021'
         ])->assertStatus(422);
 
         $this->json('POST', '/api/curations/'.$this->curation->id.'/statuses/', [
@@ -113,7 +113,7 @@ class CurationCurationStatusControllerTest extends TestCase
     {
         $ccs = $this->curation->statuses->random();
         $this->json('PUT', '/api/curations/'.$this->curation->id.'/statuses/'.$ccs->pivot->id, [
-            'status_date' => '1982-05-17'
+            'status_date' => '2022-05-17'
         ])
         ->assertStatus(200)
         ->assertJson($ccs->fresh()->toArray());
@@ -121,7 +121,7 @@ class CurationCurationStatusControllerTest extends TestCase
         $curation = $this->curation->fresh();
         $ccs = $curation->statuses->keyBy('pivot.id')->get($ccs->pivot->id);
 
-        $this->assertEquals('1982-05-17', $ccs->pivot->status_date->format('Y-m-d'));
+        $this->assertEquals('2022-05-17', $ccs->pivot->status_date->format('Y-m-d'));
 
         $this->assertEquals($ccs->id, $curation->curation_status_id);
     }
@@ -133,7 +133,7 @@ class CurationCurationStatusControllerTest extends TestCase
         ])->assertStatus(422);
 
         $this->json('PUT', '/api/curations/'.$this->curation->id.'/statuses/'.$this->curation->statuses->first()->pivot->id, [
-            'status_date' => '09/16/1988'
+            'status_date' => '09/16/2021'
         ])->assertStatus(422);
     }
 
