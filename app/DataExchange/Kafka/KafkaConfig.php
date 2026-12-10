@@ -42,12 +42,6 @@ class KafkaConfig
         return $this->set('group.id', $group);
     }
 
-    public function setRebalanceCallback(Callable $callback)
-    {
-        $this->conf->setRebalanceCb($callback);
-        return $this;
-    }
-
     public function setBrokers(): self
     {
         $this->conf->set('metadata.broker.list', config("dx.broker"));
@@ -90,12 +84,6 @@ class KafkaConfig
                         }
                     };
         $this->conf->setDrMsgCb($callback);
-        return $this;
-    }
-
-    public function setConsumeCallback(Callable $callback): self
-    {
-        $this->conf->setConsumeCb($callback);
         return $this;
     }
 

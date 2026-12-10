@@ -34,7 +34,6 @@ ruleset.xml
 tests/*
 docker-compose*
 Jenkinsfile
-kafkaProducer.php
 git-hooks
 
 # env centric files.

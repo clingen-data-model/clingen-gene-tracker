@@ -20,9 +20,4 @@ final class HgncRecord extends ExternalServiceRecord
     {
         return isset($this->attributes->prev_symbol);
     }
-
-    public function getPreviousSymbol()
-    {
-        return $this->attributes->prev_symbol;
-    }
 }

@@ -26,14 +26,9 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/', 'MainController@index');
     Route::get('/home', 'MainController@index');
 
-    Route::get('/omim/entry', 'Api\OmimController@entry');
-    Route::get('/omim/search', 'Api\OmimController@search');
-    Route::get('/omim/gene', 'Api\OmimController@gene');
-
     Route::get('bulk-uploads', 'BulkUploadController@show')->name('bulk-uploads.show');
     Route::post('bulk-uploads', 'BulkUploadController@upload')->name('bulk-uploads.upload');
 
-    Route::get('curations/export/form', 'CurationExportController@getForm')->name('curations.export');
     Route::get('curations/export', 'CurationExportController@getCsv')->name('curations.export.download');
 
     Route::redirect('curations/{id}', '/#/curations/{id}');
@@ -48,7 +43,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::impersonate();
 });
 
-Auth::routes();
+Auth::routes(['register' => false]);
 
 Route::get('admin/password/reset/{token}', 'Auth\ResetPasswordController@showResetForm');
 

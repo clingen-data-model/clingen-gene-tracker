@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\ApiClientCreate;
 use App\Actions\ApiClientCreateToken;
+use App\Actions\ApiClientDeleteToken;
 use App\ApiClient;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ApiClientRequest;
@@ -46,10 +47,9 @@ class ApiClientAdminController extends Controller
         ], 201);
     }
 
-    public function destroyToken(ApiClient $apiClient, int $token)
+    public function destroyToken(ApiClient $apiClient, int $token, ApiClientDeleteToken $deleteToken)
     {
-        $accessToken = $apiClient->tokens()->whereKey($token)->firstOrFail();
-        $accessToken->delete();
+        $deleteToken->handle($apiClient, $token);
         return response()->noContent();
     }
 

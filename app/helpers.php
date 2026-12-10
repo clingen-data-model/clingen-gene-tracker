@@ -39,25 +39,6 @@ if (!function_exists('renderQuery')) {
     }
 }
 
-if (!function_exists('forEachFileInDirectory')) {
-    function forEachFileInDirectory($directory, $callback)
-    {
-        $contents = array_filter(scandir($directory), function ($item) {return !in_array($item, ['.', '..']); });
-        foreach ($contents as $filename) {
-            yield $callback($filename, $directory);
-        }
-    }
-}
-
-if (!function_exists('logDebug')) {
-    function logDebug($message, $data = [])
-    {
-        if (config('app.log_debug', false)) {
-            \Log::debug('request: '.spl_object_hash(request())."\ttime: ".microtime(true)."\t".$message, $data);
-        }
-    }
-}
-
 if (!function_exists('getMaxUploadSize')) {
     function getMaxUploadSize()
     {

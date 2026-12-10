@@ -22,18 +22,8 @@ class Email extends Model
         return $query->where('from_address', $from);
     }
 
-    public function scopeLikeFrom($query, $from)
-    {
-        return $query->where('from_address', 'LIKE', '%'.$from.'%');
-    }
-    
     public function scopeTo($query, $to)
     {
         return $query->where('to', $to);
-    }
-
-    public function scopeLikeTo($query, $to)
-    {
-        return $query->where('to', 'LIKE', '%'.$to.'%');
     }
 }

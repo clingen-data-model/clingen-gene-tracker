@@ -137,7 +137,6 @@
         </main>
 
         @include('partials.impersonate');
-        {{-- @include('partials.version_info'); --}}
     @stack('scripts')
 </body>
 </html>

@@ -17,11 +17,6 @@ class InvalidRowException extends \InvalidArgumentException
         $this->validationErrors = $validationErrors;
     }
 
-    public function getRowData()
-    {
-        return $this->rowData;
-    }
-
     public function getValidationErrors()
     {
         return $this->validationErrors;

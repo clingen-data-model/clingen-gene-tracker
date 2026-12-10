@@ -2,31 +2,28 @@
 
 namespace App\Actions;
 
-use Laravel\Sanctum\Sanctum;
-use Lorisleiva\Actions\ActionRequest;
-use Lorisleiva\Actions\Concerns\AsController;
+use App\ApiClient;
+use Illuminate\Console\Command;
+use Lorisleiva\Actions\Concerns\AsCommand;
 
 class ApiClientDeleteToken
 {
-    use AsController;
-    
-    public function handle(int $tokenId): void
-    {
-        $tokenModel = Sanctum::$personalAccessTokenModel;
-        $token = $tokenModel::findOrFail($tokenId);
-        $token->delete();
-    }
-    
-    public function asController(ActionRequest $request, $tokenId)
-    {
-        $this->handle($tokenId);
+    use AsCommand;
 
-        return response('api token deleted', 200);
+    public $commandSignature = 'api-client:delete-token {id : ID of the ApiClient.} {tokenId : ID of the token to delete.}';
+
+    public function handle(ApiClient $apiClient, int $tokenId): void
+    {
+        $apiClient->tokens()->whereKey($tokenId)->firstOrFail()->delete();
     }
 
-    public function authorize(ActionRequest $request): bool
+    public function asCommand(Command $command)
     {
-        return $request->user()->hasAnyRole(['programmer', 'admin']);
+        $apiClient = ApiClient::findOrFail($command->argument('id'));
+        $tokenId = (int) $command->argument('tokenId');
+
+        $this->handle($apiClient, $tokenId);
+
+        $command->info('Deleted token '.$tokenId.' for ApiClient '.$apiClient->name.'.');
     }
 }
-
