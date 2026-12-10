@@ -51,6 +51,49 @@ services:
             XDEBUG_CONFIG: ${XDEBUG_SESSION:-client_host=host.docker.internal}
         user: ${DOCKER_USER:?Check the README, you need to set DOCKER_USER in your environment or .env file}
 
+    # Playwright target; start with scripts/run-e2e-compose.sh. Resets genetracker_e2e on start.
+    e2e:
+        image: ${DOCKER_IMAGE:-ghcr.io/clingen-data-model/cgwi-php-13.7-8.5:v2.0.0}
+        container_name: ${DOCKER_NAME:-gt}-e2e
+        profiles:
+            - e2e
+        init: true
+        depends_on:
+            - db
+        entrypoint:
+            - bash
+            - -c
+            - |-
+                set -e
+                /srv/app/scripts/awaitdb.bash
+                php scripts/prepare-e2e.php
+                exec php -d upload_max_filesize=6M -d post_max_size=8M -S 0.0.0.0:8013 -t public scripts/e2e-server.php
+        working_dir: /srv/app
+        ports:
+            - "127.0.0.1:8013:8013"
+        volumes:
+            - .:/srv/app
+        healthcheck:
+            test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8013/login') === false ? 1 : 0);"]
+            interval: 2s
+            start_period: 120s
+            retries: 60
+        environment:
+            HOME: /srv/app
+            DB_HOST: ${DOCKER_NAME:-gt}-db
+            APP_ENV: testing
+            APP_URL: http://127.0.0.1:8013
+            DB_CONNECTION: testing
+            DB_DATABASE_TEST: genetracker_e2e
+            SESSION_DRIVER: file
+            SESSION_COOKIE: genetracker_e2e_session
+            CACHE_DRIVER: array
+            QUEUE_CONNECTION: sync
+            MAIL_MAILER: array
+            DX_ENABLE_PUSH: "false"
+            TRANSFERS_ENABLED: "true"
+        user: ${DOCKER_USER:?Check the README, you need to set DOCKER_USER in your environment or .env file}
+
     caddy:
         container_name: ${DOCKER_NAME:-gt}-caddy
         image: caddy:2.10-alpine

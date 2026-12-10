@@ -173,6 +173,8 @@ Browser tests use Playwright with real Laravel authentication:
 npm run test:e2e
 ```
 
+Without PHP on the host, `npm run test:e2e:compose` serves the app from the compose `e2e` service (port 8013) and runs Playwright on the host. Arguments are passed to Playwright.
+
 Playwright uses the dedicated disposable `genetracker_e2e` database. Provision that database and grant the configured Laravel database user access before running the suite. E2E preparation does not create databases; it verifies the configured database is exactly `genetracker_e2e` before resetting and seeding it.
 
 ## Terms
