@@ -1,9 +1,5 @@
-
-import lodash from 'lodash'
 import 'bootstrap'
 import axios from 'axios'
-
-window._ = lodash
 
 /**
  * Load Bootstrap's JavaScript for non-Vue markup that uses Bootstrap's

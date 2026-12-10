@@ -8,8 +8,6 @@ describe('root Vuex store', () => {
             requestCount: 0,
             apiRequestCounts: {
                 omim: 0,
-                mondo: 0,
-                pubmed: 0,
             },
             features: {
                 transferEnabled: false,
@@ -42,21 +40,19 @@ describe('root Vuex store', () => {
 
     it('tracks supported API requests and the OMIM loading getter', () => {
         store.commit('addApiRequest', 'omim')
-        store.commit('addApiRequest', 'mondo')
 
-        expect(store.state.apiRequestCounts).toEqual({ omim: 1, mondo: 1, pubmed: 0 })
+        expect(store.state.apiRequestCounts).toEqual({ omim: 1 })
         expect(store.getters.omimLoading).toBe(true)
 
         store.commit('removeApiRequest', 'omim')
-        store.commit('removeApiRequest', 'mondo')
-        expect(store.state.apiRequestCounts).toEqual({ omim: 0, mondo: 0, pubmed: 0 })
+        expect(store.state.apiRequestCounts).toEqual({ omim: 0 })
         expect(store.getters.omimLoading).toBe(false)
     })
 
     it('keeps API request counters at zero when an unmatched decrement occurs', () => {
-        store.commit('removeApiRequest', 'pubmed')
+        store.commit('removeApiRequest', 'omim')
 
-        expect(store.state.apiRequestCounts.pubmed).toBe(0)
+        expect(store.state.apiRequestCounts.omim).toBe(0)
     })
 
     it('rejects unknown API counter keys and ignores object payloads', () => {

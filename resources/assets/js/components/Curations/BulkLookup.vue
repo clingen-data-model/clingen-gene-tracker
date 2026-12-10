@@ -42,7 +42,7 @@
                 <div class="table-responsive">
                     <b-table 
                         :fields="fields" 
-                        :items="filteredResults"
+                        :items="results"
                         primary-key="id"
                         bordered
                         show-empty
@@ -88,7 +88,7 @@
     </div>
 </template>
 <script setup>
-import { computed, reactive, ref } from 'vue'
+import { computed, ref } from 'vue'
 import moment from 'moment'
 import LookupForm from './BulkLookup/LookupForm.vue'
 
@@ -186,23 +186,9 @@ const fields = [
     }
 ]
 const loadingResults = ref(false)
-const filters = reactive({
-    gene: [],
-    expertPanel: [],
-    classification: [],
-    status: []
-})
 const formErrors = ref([])
 
 const emptyText = computed(() => 'Add comma speparated gene symbols in the textarea to do a bulk lookup')
-const filteredResults = computed(() => {
-    let filtered = JSON.parse(JSON.stringify(results.value))
-    if (filters.gene.length > 0) filtered = filtered.filter(item => filters.gene.indexOf(item.gene_symbol) > -1)
-    if (filters.expertPanel.length > 0) filtered = filtered.filter(item => filters.expertPanel.indexOf(item.expert_panel) > -1)
-    if (filters.classification.length > 0) filtered = filtered.filter(item => item.current_classification !== null && filters.classification.indexOf(item.current_classification.name) > -1)
-    if (filters.status.length > 0) filtered = filtered.filter(item => item.current_status !== null && filters.status.indexOf(item.current_status.name) > -1)
-    return filtered
-})
 
 function clearResults() {
     results.value = []
@@ -225,27 +211,6 @@ function search() {
         .finally(() => {
             loadingResults.value = false
         })
-}
-
-function addFilter(key, value) {
-    if (Object.keys(filters).indexOf(key) == -1) {
-        alert('Bad filter key. Valid filter keys include: "gene", "expertPanel", "classification", and "status"')
-        return
-    }
-    filters[key].push(value)
-}
-
-function removeFilter(key, value) {
-    const idx = filters[key].indexOf(value)
-    if (idx == -1) return
-    const list = JSON.parse(JSON.stringify(filters[key]))
-    list.splice(idx, 1)
-    filters[key] = list
-}
-
-function toggleFilter(key, value) {
-    if (filters[key].indexOf(value) < 0) addFilter(key, value)
-    else removeFilter(key, value)
 }
 
 function downloadCsv() {

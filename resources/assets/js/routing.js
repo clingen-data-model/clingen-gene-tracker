@@ -15,8 +15,6 @@ const CurationShow = () =>
     import('./components/Curations/Show.vue')
 const CurationList = () =>
     import('./components/Curations/List.vue')
-const CriteriaOverview = () =>
-    import('./components/CriteriaOverview.vue')
 const WorkingGroups = () =>
     import('./components/WorkingGroups/Index.vue')
 const GroupList = () =>
@@ -151,15 +149,7 @@ const routes = [{
                 path: ':id/edit',
                 component: CurationEdit,
                 props: true,
-                name: 'curations-edit',
-                // beforeEnter: (to, from, next) => {
-                //     console.log(store);
-                //     if (!user.canUpdateCurations()) {
-                //         next(from)
-                //         return;
-                //     }
-                //     next()
-                // }
+                name: 'curations-edit'
             },
         ]
     },

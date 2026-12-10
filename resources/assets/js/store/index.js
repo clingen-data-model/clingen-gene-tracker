@@ -9,7 +9,6 @@ import workingGroups from './modules/working_groups'
 import classifications from './modules/classifications'
 import mois from './modules/mois'
 import User from '../User'
-import getCurrentUser from '../resources/users/get_current_user';
 
 const debug = import.meta.env.DEV
 
@@ -20,8 +19,6 @@ const state = {
     supportedMimes: window.supportedMimes,
     apiRequestCounts: {
         omim: 0,
-        mondo: 0,
-        pubmed: 0,
     },
     features: {
         transferEnabled: false,
@@ -42,9 +39,6 @@ const getters = {
 }
 
 const mutations = {
-    setUser(state, user) {
-        state.user = new User(user)
-    },
     addRequest(state) {
         state.requestCount++;
     },
@@ -79,12 +73,6 @@ const mutations = {
 }
 
 const actions = {
-    async fetchUser({ commit }) {
-        const user = await getCurrentUser();
-        if (user) {
-            commit('setUser', user);
-        }
-    },
     async getFeatures({ commit }) {
         try {
             const response = await window.axios.get('/api/features');

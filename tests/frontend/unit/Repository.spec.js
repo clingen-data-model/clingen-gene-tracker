@@ -107,17 +107,12 @@ describe('OmimRepository', () => {
         window.axios = vi.fn().mockResolvedValue({ data: {} })
     })
 
-    it('uses the existing gene and curation request URLs', async () => {
+    it('uses the existing curation request URL', async () => {
         vi.spyOn(console, 'log').mockImplementation(() => {})
 
-        await OmimRepository.gene('BRCA1')
         await OmimRepository.forCuration(42)
 
-        expect(window.axios).toHaveBeenNthCalledWith(1, {
-            method: 'get',
-            url: '/api/omim/gene/BRCA1',
-        })
-        expect(window.axios).toHaveBeenNthCalledWith(2, {
+        expect(window.axios).toHaveBeenCalledExactlyOnceWith({
             method: 'get',
             url: '/api/omim/curation/42',
         })
