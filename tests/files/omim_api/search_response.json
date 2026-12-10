@@ -22,7 +22,7 @@
           "entry": {
             "mimNumber": "160781",
             "titles": {
-              "preferredTitle": "MYOSIN, LIGHT CHAIN 2, REGULATORY, CARDIAC, SLOW; MYL2"
+              "preferredTitle": "MYOSIN, LIGHT CHAIN 2; MYL2"
             },
             "matches": "myl2"
           }
@@ -58,7 +58,7 @@
           "entry": {
             "mimNumber": "160790",
             "titles": {
-              "preferredTitle": "MYOSIN, LIGHT CHAIN 3, ALKALI, VENTRICULAR, SKELETAL, SLOW; MYL3"
+              "preferredTitle": "MYOSIN, LIGHT CHAIN 3; MYL3"
             },
             "matches": "myl2"
           }
