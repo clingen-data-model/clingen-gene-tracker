@@ -1,0 +1,1 @@
+import{t as e}from"./vendor-YKG85iC6.js";function t(t,n=`YYYY-MM-DD HH:mm`){return t===null?null:e(t).format(n)}export{t};
