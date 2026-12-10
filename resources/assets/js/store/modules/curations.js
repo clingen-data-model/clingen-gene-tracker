@@ -21,9 +21,6 @@ const getters = {
 }
 
 const mutations = {
-    setItems: function(state, items) {
-        state.items = items
-    },
     addItem: function(state, item) {
         const idx = state.items.findIndex(i => i.id == item.id);
         if (idx > -1) {
@@ -47,13 +44,6 @@ const mutations = {
 }
 
 const actions = {
-    getAllItems: function({ commit }) {
-        return window.axios.get(baseUrl)
-            .then(function(response) {
-                commit('setItems', response.data.data)
-            })
-            .catch(function(error) {})
-    },
     storeNewItem: function({ commit }, data) {
         return window.axios.post(baseUrl, data)
             .then(function(response) {
@@ -126,44 +116,6 @@ const actions = {
                 const deletedEntryIdx = curation.curation_statuses.findIndex(cs => cs.pivot.id == pivotId);
                 if (deletedEntryIdx > -1) {
                     curation.curation_statuses.splice(deletedEntryIdx, 1);
-                }
-                commit('addItem', curation);
-            })
-            .catch(errors => {
-                return Promise.reject(errors.response)
-            });
-    },
-    linkNewClassification({ commit }, { curation, data }) {
-        return window.axios.post(baseUrl + '/' + curation.id + '/classifications', data)
-            .then((response) => {
-                curation
-                    .classifications
-                    .push(response.data);
-                commit('addItem', curation);
-                return response
-            })
-    },
-    updateClassification({ commit }, { curation, pivotId, data }) {
-        return window.axios.put(baseUrl + '/' + curation.id + '/classifications/' + pivotId, data)
-            .then((response) => {
-                const updatedClassificationEntry = response.data;
-                const curationClassificationEntryIdx = curation.classifications.findIndex(cs => cs.pivot.id == updatedClassificationEntry.pivot.id);
-                if (curationClassificationEntryIdx > -1) {
-                    curation.classifications[curationClassificationEntryIdx] = updatedClassificationEntry;
-                }
-                commit('addItem', curation);
-                return response
-            })
-            .catch(function(error) {
-                return Promise.reject(error.response);
-            });
-    },
-    unlinkClassification({ commit }, { curation, pivotId }) {
-        return window.axios.delete(baseUrl + '/' + curation.id + '/classifications/' + pivotId)
-            .then(response => {
-                const deletedEntryIdx = curation.classifications.findIndex(cs => cs.pivot.id == pivotId);
-                if (deletedEntryIdx > -1) {
-                    curation.classifications.splice(deletedEntryIdx, 1);
                 }
                 commit('addItem', curation);
             })

@@ -3,10 +3,6 @@ class User {
         this.user = userData
     }
 
-    getRoles() {
-        return this.user.roles.map(role => role.name)
-    }
-
     hasRole(roleName) {
         return this.user.roles.filter((role) => role.name == roleName).length > 0
     }
@@ -104,10 +100,6 @@ class User {
         return this.user.expert_panels.filter(function(panel) {
             return panel.pivot.is_coordinator
         }).length > 0;
-    }
-
-    canUpdateCurations() {
-        return this.canAddCurations();
     }
 
     canDeleteCuration(curation) {

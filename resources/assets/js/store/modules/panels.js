@@ -14,17 +14,6 @@ const getters = {
 const mutations = {
     setItems: function (state, items) {
         state.items = items
-    },
-    addItem: function (state, item) {
-        state.items.push(item)
-    },
-    setItem: function (state, item) {
-        const idx = state.items.findIndex(panel => panel.id == item.id);
-        if (idx > -1) {
-            state.items.splice(idx, 1, item)
-            return;
-        }
-        this.addItem(state, item);
     }
 }
 
@@ -38,16 +27,6 @@ const actions = {
             .catch(function (error) {
                 console.error(error);
             })
-    },
-    getItem ({commit}, {id, params}) {
-        const url = `${baseUrl}/${id}/${queryStringFromParams(params)}`;
-        window.axios.get(url)
-            .then(function (response) {
-                commit('setItem', response.data);
-            })
-            .catch(function (error) {
-                console.error(error)
-            });
     }
 }
 

@@ -11,11 +11,8 @@ import 'bootstrap-vue-next/dist/bootstrap-vue-next.css'
 import registerBootstrapVueNext from './bootstrap-vue-next'
 import store from './store/index'
 import router from './routing.js'
-import CriteriaTable from './components/Curations/CriteriaTable.vue'
 import User from './User'
-import ExpertPanelField from './components/admin/ExpertPanelField.vue'
 import ClingenApp from './components/ClingenApp.vue'
-import ClingenNav from './components/ClingenNav.vue'
 import Alerts from './components/Alerts.vue'
 import ExternalLink from './components/ExternalLink.vue'
 
@@ -62,9 +59,7 @@ if (document.getElementById('app')) {
     const app = createApp({
         components: {
             'clingen-app': ClingenApp,
-            'clingen-nav': ClingenNav,
             'alerts': Alerts,
-            CriteriaTable
         },
         computed: {
             loading: function() {
@@ -81,15 +76,4 @@ if (document.getElementById('app')) {
     app.component('gci-link', GciLink)
     app.component('gci-linked-message', GciLinkedMessage)
     app.mount('#app')
-}
-
-if (document.getElementById('expert-panel-field')) {
-    const app = createApp({
-        components: {
-            ExpertPanelField
-        }
-    });
-
-    app.use(createBootstrap())
-    app.mount('#expert-panel-field')
 }

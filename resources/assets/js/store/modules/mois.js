@@ -12,9 +12,6 @@ const getters = {
 const mutations = {
     setItems: function(state, items) {
         state.items = items
-    },
-    addItem: function(state, item) {
-        state.items.push(item)
     }
 }
 

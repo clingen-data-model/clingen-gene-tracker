@@ -37,7 +37,7 @@
                 <h5>Genes and phenotypes:</h5>
                 <b-table 
                     :fields="fields" 
-                    :items="filteredResults"
+                    :items="results"
                     primary-key="id"
                     responsive
                     tbody-tr-class="gene-result"
@@ -80,7 +80,7 @@
     </div>
 </template>
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import moment from 'moment'
 import { formatDate } from '../filters'
 import LookupForm from './Curations/BulkLookup/LookupForm.vue'
@@ -92,7 +92,6 @@ const fields = [
     { key: 'phenotypes', label: 'Phenotypes', sortable: false }
 ]
 const loadingResults = ref(false)
-const filters = reactive({ gene: [] })
 const formErrors = ref([])
 const omimUpdatedAt = ref(null)
 const omimUpdatedDate = computed(() => {
@@ -112,7 +111,6 @@ onMounted(async () => {
 })
 
 const emptyText = computed(() => 'Add comma speparated gene symbols in the textarea to do a bulk lookup')
-const filteredResults = computed(() => JSON.parse(JSON.stringify(results.value)))
 
 function requestPayload() {
     return {
@@ -135,27 +133,6 @@ function search() {
         .then(() => {
             loadingResults.value = false
         })
-}
-
-function addFilter(key, value) {
-    if (Object.keys(filters).indexOf(key) == -1) {
-        alert('Bad filter key. Valid filter keys include: "gene", "expertPanel", "classification", and "status"')
-        return
-    }
-    filters[key].push(value)
-}
-
-function removeFilter(key, value) {
-    const idx = filters[key].indexOf(value)
-    if (idx == -1) return
-    const list = JSON.parse(JSON.stringify(filters[key]))
-    list.splice(idx, 1)
-    filters[key] = list
-}
-
-function toggleFilter(key, value) {
-    if (filters[key].indexOf(value) < 0) addFilter(key, value)
-    else removeFilter(key, value)
 }
 
 function downloadCsv() {
