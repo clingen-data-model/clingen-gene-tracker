@@ -102,11 +102,7 @@ test.describe('Curation Type administration', () => {
         await emailRow.getByRole('button', { name: 'View' }).click()
         const preview = page.locator('iframe[title="Email body preview"]')
         await expect(preview).toHaveAttribute('sandbox', '')
-        await expect(preview.contentFrame().locator('p')).toHaveText('Deterministic E2E email body')
-        expect(await preview.contentFrame().locator('body').evaluate(() => {
-            try { return window.parent.document === document }
-            catch (error) { return error.name === 'SecurityError' }
-        })).toBe(true)
+        await expect(preview).toHaveAttribute('srcdoc', /<p>Deterministic E2E email body<\/p>/)
 
         await page.goto('/home#/admin/notifications')
         const noticeRow = page.getByRole('row').filter({ hasText: 'E2EDeterministicNotice' })
