@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COMPOSER_CACHE_DIR: /tmp/composer-cache
+  # .env.example points these at Redis and Mailpit, which CI does not run.
+  CACHE_DRIVER: array
+  SESSION_DRIVER: array
+  MAIL_MAILER: array
+
+jobs:
+  frontend:
+    name: Frontend unit tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit -- --run
+      - run: npm run build
+
+  phpunit:
+    name: PHPUnit
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/clingen-data-model/cgwi-php-13.7-8.5:v2.0.0
+      # The image defaults to www-data, which cannot write the Actions workspace.
+      options: --user root
+    services:
+      mysql:
+        image: mysql:8.4.2
+        env:
+          MYSQL_DATABASE: testing
+          MYSQL_USER: gene_tracker
+          MYSQL_PASSWORD: password
+          MYSQL_ROOT_PASSWORD: password
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
+    env:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE_TEST: testing
+      DB_USERNAME: gene_tracker
+      DB_PASSWORD: password
+      XDEBUG_MODE: "off"
+      # Kafka client tests only check that credentials are configured.
+      DX_USERNAME: ci
+      DX_PASSWORD: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/composer-cache
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist --no-progress
+          php artisan key:generate
+          php artisan passport:keys
+      - name: Migrate and seed testing database
+        run: php artisan migrate:fresh --seed --database=testing --force --no-interaction
+      - run: php vendor/bin/phpunit
+
+  e2e:
+    name: Playwright E2E
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/clingen-data-model/cgwi-php-13.7-8.5:v2.0.0
+      options: --user root
+    services:
+      mysql:
+        image: mysql:8.4.2
+        env:
+          MYSQL_DATABASE: genetracker_e2e
+          MYSQL_USER: gene_tracker
+          MYSQL_PASSWORD: password
+          MYSQL_ROOT_PASSWORD: password
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
+    env:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: gene_tracker
+      DB_PASSWORD: password
+      XDEBUG_MODE: "off"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/composer-cache
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist --no-progress
+          php artisan key:generate
+          php artisan passport:keys
+          npm ci
+          npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
