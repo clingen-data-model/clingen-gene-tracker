@@ -11,10 +11,12 @@ use App\Affiliation;
  * @property-read string $hgncId
  * @property-read string $mondoId
  * @property-read string $status
- * @property-read string $moi
- * @property-read stdClass $affiliation
+ * @property-read ?string $moi
+ * @property-read ?stdClass $affiliation
  * @property-read string $classification
- * @property-read string $messageDate
+ * @property-read Carbon $messageDate
+ * @property-read ?stdClass $transferTo
+ * @property-read ?Carbon $transferDate
  */
 class GciMessage
 {
@@ -56,14 +58,32 @@ class GciMessage
         return $this->payload->gene_validity_evidence_level->genetic_condition->condition;
     }
 
-    public function getMoi():string
+    public function getMoi(): ?string
     {
-        return $this->payload->gene_validity_evidence_level->genetic_condition->mode_of_inheritance;
+        return $this->payload->gene_validity_evidence_level->genetic_condition->mode_of_inheritance ?? null;
     }
 
-    public function getAffiliation():stdClass
+    public function getAffiliation(): ?stdClass
     {
-        return (object)$this->payload->performed_by->on_behalf_of;
+        $onBehalfOf = $this->payload->performed_by->on_behalf_of ?? null;
+        return $onBehalfOf ? (object)$onBehalfOf : null;
+    }
+
+    /**
+     * Destination of a transfer: `id` is the affiliation (10xxx) and `gcep_id` the
+     * expert panel's affiliation (40xxx). performed_by is the group giving it up.
+     */
+    public function getTransferTo(): ?stdClass
+    {
+        return $this->isGdmTransfer() ? ($this->getContent()->transfer_to ?? null) : null;
+    }
+
+    public function getTransferDate(): ?Carbon
+    {
+        if (!$this->isGdmTransfer()) {
+            return null;
+        }
+        return Carbon::parse($this->getContent()->date ?? $this->payload->date);
     }
 
     public function hasStatus(): bool
