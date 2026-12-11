@@ -100,6 +100,23 @@ Do not remove or substantially redesign chunking without a concrete reason.
 
 Do not replace existing route lazy loading with eager imports unless required by application behavior.
 
+## Running tests in containers
+
+The host may not have PHP. Run PHP tooling in the compose `app` service instead. Use `docker compose` where Docker is installed and `podman compose` where Podman is; the commands are otherwise the same.
+
+`DOCKER_USER` must be set (see README); the project `.env` may already set it.
+
+PHPUnit uses the `testing` database, which the `db` service creates on first initialization. With the stack running (`docker compose up -d`):
+
+    docker compose exec -T app php vendor/bin/phpunit [path-or-options]
+
+Without the full stack, start only the database and use a one-off container:
+
+    docker compose up -d db
+    docker compose run --rm --no-deps -T --entrypoint php app vendor/bin/phpunit [path-or-options]
+
+For Playwright without host PHP, see `npm run test:e2e:compose` below.
+
 ## Frontend testing
 
 The frontend testing stack includes:
@@ -153,6 +170,10 @@ End-to-end tests live under:
 Run the E2E suite with:
 
     npm run test:e2e
+
+Without PHP on the host, run it against the compose `e2e` service (picks `docker` or `podman` automatically):
+
+    npm run test:e2e:compose
 
 Current Playwright conventions:
 
