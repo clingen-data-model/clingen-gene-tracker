@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Curation;
 use App\Jobs\AddNote;
 use Illuminate\Http\Request;
-use App\Jobs\Curations\SetOwner;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Bus;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -21,12 +21,9 @@ class CurationTransferController extends Controller
             return response(['error' => 'You do not have permission to transfer ownership of this curation or the pre-curation is linked to a record in the GCI.'], 403);
         }
 
-        Bus::dispatch(new SetOwner(
-            $curation,
-            $request->expert_panel_id,
-            $request->start_date,
-            $request->end_date,
-        ));
+        DB::transaction(function () use ($curation, $request) {
+            $curation->assignExpertPanel($request->expert_panel_id, $request->start_date)->save();
+        });
 
         if ($request->notes) {
             Bus::dispatch(new AddNote($curation, $request->notes, 'curation transfer', \Auth::user()));

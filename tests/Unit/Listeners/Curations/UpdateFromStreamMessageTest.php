@@ -15,7 +15,6 @@ use App\ModeOfInheritance;
 use App\Jobs\Curations\AddStatus;
 use App\DataExchange\Events\Received;
 use App\Disease;
-use App\Jobs\Curations\SetOwner;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 /**
@@ -337,7 +336,7 @@ class UpdateFromStreamMessageTest extends TestCase
         $expertPanel2 = factory(ExpertPanel::class, )->create(['affiliation_id' => $affiliation2->id]);
         
         $curation = $this->createDICER1();
-        SetOwner::dispatchSync($curation, $expertPanel1->id, Carbon::now());
+        $curation->assignExpertPanel($expertPanel1->id, Carbon::now())->save();
         Carbon::setTestNow('2022-07-08');
 
         $this->fireTestEvent($this->gdmTransfered);
@@ -376,7 +375,7 @@ class UpdateFromStreamMessageTest extends TestCase
         ]);
 
         $curation = $this->createDICER1();
-        SetOwner::dispatchSync($curation, $expertPanel1->id, Carbon::now());
+        $curation->assignExpertPanel($expertPanel1->id, Carbon::now())->save();
 
         Carbon::setTestNow('2022-07-08');
 

@@ -32,9 +32,11 @@ class EventServiceProvider extends ServiceProvider
             \App\Listeners\Curations\MakeGtGciSyncMessage::class,
         ],
         \App\Events\Curation\Created::class => [
+            \App\Listeners\Curations\RecordOwnershipHistory::class,
             \App\Listeners\Curations\MakeCurationCreatedStreamMessage::class,
         ],
         \App\Events\Curation\Updated::class => [
+            \App\Listeners\Curations\RecordOwnershipHistory::class,
             \App\Listeners\Curations\MakeCurationUpdatedStreamMessage::class,
         ],
         \App\Events\Curation\Deleted::class => [

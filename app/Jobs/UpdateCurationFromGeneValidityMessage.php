@@ -9,7 +9,6 @@ use App\Gci\GciMessage;
 use App\ModeOfInheritance;
 use Illuminate\Bus\Queueable;
 use Illuminate\Support\Carbon;
-use App\Jobs\Curations\SetOwner;
 use App\Gci\GciClassificationMap;
 use App\Jobs\Curations\AddStatus;
 use Illuminate\Support\Facades\Bus;
@@ -130,7 +129,7 @@ class UpdateCurationFromGeneValidityMessage implements ShouldQueue, GeneValidity
         $gcepID = $this->gciMessage->content->transfer_to->gcep_id;
         $newExpertPanel = ExpertPanel::findByAffiliationId($gcepID);
         if($newExpertPanel) {
-            SetOwner::dispatch($this->curation, $newExpertPanel->id, Carbon::now());
+            $this->curation->assignExpertPanel($newExpertPanel->id, Carbon::now())->save();
 
             if ($this->gciMessage->hasContentNotes()) {
                 $job = new AddNote(

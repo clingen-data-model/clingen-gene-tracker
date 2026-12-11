@@ -11,7 +11,6 @@ use App\Events\Curation\Saving;
 use App\Events\Curation\Created;
 use App\Events\Curation\Deleted;
 use App\Events\Curation\Updated;
-use App\Jobs\Curations\SetOwner;
 use App\Jobs\Curations\AddStatus;
 use Illuminate\Support\Facades\Bus;
 use App\Model;
@@ -91,7 +90,6 @@ class Curation extends Model implements Notable
         static::created(function ($curation) {
             if (CurationStatus::count() > 0 && !config('app.bulk_uploading')) {
                 AddStatus::dispatch($curation, CurationStatus::find(1), $curation->created_at->format("Y-m-d H:i:s"));
-                SetOwner::initialize($curation);
             }
         });
     }
@@ -107,6 +105,27 @@ class Curation extends Model implements Notable
                 ->using(CurationExpertPanel::class)
                 ->withPivot(['start_date', 'end_date'])
                 ->withTimestamps();
+    }
+
+    /** Effective date for the next owner change; consumed by RecordOwnershipHistory. */
+    private ?Carbon $ownershipChangeDate = null;
+
+    /**
+     * Assigns a new owning expert panel effective on $date. Like associate(), this
+     * does not save: include it in the same save as any other changes.
+     */
+    public function assignExpertPanel(int $expertPanelId, $date): static
+    {
+        $this->expert_panel_id = $expertPanelId;
+        $this->ownershipChangeDate = Carbon::parse($date);
+        return $this;
+    }
+
+    public function pullOwnershipChangeDate(): ?Carbon
+    {
+        $date = $this->ownershipChangeDate;
+        $this->ownershipChangeDate = null;
+        return $date;
     }
 
     public function affiliation()
@@ -216,27 +235,6 @@ class Curation extends Model implements Notable
 
         return $query->first() 
             ?? new Classification();
-    }
-
-    public function setExpertPanelIdAttribute($value)
-    {
-        if (isset($this->attributes['expert_panel_id']) && $value == $this->attributes['expert_panel_id']) {
-            $this->attributes['expert_panel_id'] = $value;
-            return;
-        }
-
-        if (!is_null($this->id)) {
-            $backtrace = collect(debug_backtrace());
-            if (!$backtrace->pluck('class')->contains(SetOwner::class)) {
-                $backtrace = $backtrace->map(function ($step) {
-                    return $step['file'].":".$step['line'];
-                })->toArray();
-    
-                \Log::warning('You shouldn\'t update the curation\s expert_panel_id attribute directly.  Use the App\Jobs\Curations\SetOwner job to add a new owner.', $backtrace);
-            }
-            
-        }
-        $this->attributes['expert_panel_id'] = $value;
     }
 
     public function getCurrentStatusDateAttribute()
