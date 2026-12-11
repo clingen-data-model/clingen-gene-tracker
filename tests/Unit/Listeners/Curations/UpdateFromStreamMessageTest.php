@@ -15,6 +15,10 @@ use App\ModeOfInheritance;
 use App\Jobs\Curations\AddStatus;
 use App\DataExchange\Events\Received;
 use App\Disease;
+use App\Gci\GciMessage;
+use App\Gci\GciClassificationMap;
+use App\DataExchange\Maps\GciStatusMap;
+use App\Jobs\UpdateCurationFromGeneValidityMessage;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 /**
@@ -339,21 +343,59 @@ class UpdateFromStreamMessageTest extends TestCase
         $curation->assignExpertPanel($expertPanel1->id, Carbon::now())->save();
         Carbon::setTestNow('2022-07-08');
 
+        $newAffiliation = Affiliation::findByClingenId('10002')
+            ?? factory(Affiliation::class)->create(['clingen_id' => '10002']);
+        $updatedMessagesBefore = $this->updatedMessageCount($curation);
+
         $this->fireTestEvent($this->gdmTransfered);
 
+        // The transfer takes effect on content.date, not when the message is processed.
+        $transferDate = '2022-07-07';
         $this->assertDatabaseHas('curation_expert_panel', [
             'curation_id' => $curation->id,
             'expert_panel_id' => $expertPanel1->id,
-            'start_date' => Carbon::parse('2021-05-04'),
-            'end_date' => Carbon::now(),
+            'start_date' => '2021-05-04',
+            'end_date' => $transferDate,
         ]);
 
         $this->assertDatabaseHas('curation_expert_panel', [
             'curation_id' => $curation->id,
             'expert_panel_id' => $expertPanel2->id,
-            'start_date' => Carbon::now(),
+            'start_date' => $transferDate,
             'end_date' => null,
         ]);
+
+        $curation->refresh();
+        $this->assertEquals($expertPanel2->id, $curation->expert_panel_id);
+        // Affiliation comes from content.transfer_to.id, not performed_by (the old group).
+        $this->assertEquals($newAffiliation->id, $curation->affiliation_id);
+        $this->assertSame(1, $this->updatedMessageCount($curation) - $updatedMessagesBefore);
+    }
+
+    #[\PHPUnit\Framework\Attributes\Test]
+    public function keeps_existing_moi_when_message_moi_is_unknown()
+    {
+        $curation = $this->createDICER1();
+        $curation->update(['moi_id' => 2]);
+
+        $payload = json_decode(file_get_contents($this->gdmTransfered));
+        $payload->gene_validity_evidence_level->genetic_condition->mode_of_inheritance = 'HP:9999999';
+        app()->call([new UpdateCurationFromGeneValidityMessage(
+            app(GciStatusMap::class),
+            app(GciClassificationMap::class),
+            $curation,
+            new GciMessage($payload)
+        ), 'handle']);
+
+        $this->assertEquals(2, $curation->fresh()->moi_id);
+    }
+
+    private function updatedMessageCount(Curation $curation): int
+    {
+        return \DB::table('stream_messages')
+            ->where('message->event_type', 'updated')
+            ->where('message->data->id', $curation->id)
+            ->count();
     }
 
     /**
@@ -384,7 +426,7 @@ class UpdateFromStreamMessageTest extends TestCase
         $this->assertDatabaseHas('notes', [
             'subject_type' => 'App\Curation',
             'subject_id' => $curation->id,
-            'content' => 'Transferred from Test GCEP 2 to Test GCEP 1.',
+            'content' => 'Transferred to '.$expertPanel2->name.'. Notes from GCI: I am a test note.',
             'topic' => 'curation transfer (via GCI)'
         ]);
     }

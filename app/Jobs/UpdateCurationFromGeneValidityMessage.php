@@ -8,10 +8,9 @@ use App\ExpertPanel;
 use App\Gci\GciMessage;
 use App\ModeOfInheritance;
 use Illuminate\Bus\Queueable;
-use Illuminate\Support\Carbon;
 use App\Gci\GciClassificationMap;
 use App\Jobs\Curations\AddStatus;
-use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Exceptions\GciSyncException;
 use Illuminate\Queue\SerializesModels;
@@ -52,26 +51,47 @@ class UpdateCurationFromGeneValidityMessage implements ShouldQueue, GeneValidity
      */
     public function handle()
     {
-        $affiliation = $this->findAffiliation();
-        $moi = $this->findMoi();
-
-        $this->curation->update([
+        $attributes = [
             'gdm_uuid' => $this->gciMessage->uuid,
-            'affiliation_id' => $affiliation?->id,
-            'moi_id' => $moi?->id,
-            'mondo_id' => $this->gciMessage->mondoId
-        ]);
+            // Also covers disease-change events.
+            'mondo_id' => $this->gciMessage->mondoId,
+        ];
+
+        // Writing null after a failed lookup would discard the curated value.
+        $moi = $this->findMoi();
+        if ($moi) {
+            $attributes['moi_id'] = $moi->id;
+        }
+
+        $newExpertPanel = null;
+        if ($this->gciMessage->isGdmTransfer()) {
+            $newExpertPanel = $this->findTransferExpertPanel();
+            if ($newExpertPanel) {
+                $this->curation->assignExpertPanel($newExpertPanel->id, $this->gciMessage->transferDate);
+            }
+            // performed_by is the group giving the curation up.
+            $affiliation = $this->findAffiliation($this->gciMessage->transferTo?->id, 'content.transfer_to.id');
+        } else {
+            $affiliation = $this->findAffiliation($this->gciMessage->affiliation?->id, 'performed_by.on_behalf_of.id');
+        }
+        if ($affiliation) {
+            $attributes['affiliation_id'] = $affiliation->id;
+        }
+
+        // One save, so a transfer produces one Dx message carrying all of its changes.
+        DB::transaction(fn () => $this->curation->fill($attributes)->save());
 
         if ($this->gciMessage->isCreate()) {
             return;
         }
 
-        if ($this->gciMessage->isGdmTransfer()) {
-            $this->transferRecord();
-        }
-
-        if ($this->gciMessage->isDiseaseChange()) {
-            $this->updateDisease();
+        if ($newExpertPanel && $this->gciMessage->hasContentNotes()) {
+            dispatch(new AddNote(
+                subject: $this->curation,
+                content: 'Transferred to '.$newExpertPanel->name.'. Notes from GCI: '.$this->gciMessage->contentNotes,
+                topic: 'curation transfer (via GCI)',
+                author: null
+            ));
         }
 
         if ($this->gciMessage->hasStatus()) {
@@ -80,14 +100,14 @@ class UpdateCurationFromGeneValidityMessage implements ShouldQueue, GeneValidity
         }
     }
 
-    private function findAffiliation(): ?Affiliation
+    private function findAffiliation(?string $clingenId, string $source): ?Affiliation
     {
-        $clingenId = $this->gciMessage->affiliation->id;
-        $affiliation = Affiliation::findByClingenId($clingenId);
+        $affiliation = $clingenId ? Affiliation::findByClingenId($clingenId) : null;
 
         if (!$affiliation) {
             Log::warning('GCI sync: Affiliation not found for ClinGen affiliation id', [
                 'affiliation_id' => $clingenId,
+                'source' => $source,
                 'curation_uuid' => $this->curation->uuid ?? null,
                 'gdm_uuid' => $this->gciMessage->uuid ?? null,
             ]);
@@ -96,9 +116,25 @@ class UpdateCurationFromGeneValidityMessage implements ShouldQueue, GeneValidity
         return $affiliation;
     }
 
+    private function findTransferExpertPanel(): ?ExpertPanel
+    {
+        $gcepId = $this->gciMessage->transferTo?->gcep_id;
+        $expertPanel = $gcepId ? ExpertPanel::findByAffiliationId($gcepId) : null;
+
+        if (!$expertPanel) {
+            Log::warning('GCI transfer: ExpertPanel not found for affiliation id, possibly related to GT-83', [
+                'gcep_id' => $gcepId,
+                'curation_uuid' => $this->curation->uuid ?? null,
+                'gdm_uuid' => $this->gciMessage->uuid ?? null,
+            ]);
+        }
+
+        return $expertPanel;
+    }
+
     private function findMoi(): ?ModeOfInheritance
     {
-        $moi = ModeOfInheritance::findByHpId($this->gciMessage->moi);
+        $moi = $this->gciMessage->moi ? ModeOfInheritance::findByHpId($this->gciMessage->moi) : null;
 
         if (!$moi) {
             Log::warning('GCI sync: Mode of inheritance not found', [
@@ -124,39 +160,6 @@ class UpdateCurationFromGeneValidityMessage implements ShouldQueue, GeneValidity
         );
     }
 
-    private function transferRecord()
-    {
-        $gcepID = $this->gciMessage->content->transfer_to->gcep_id;
-        $newExpertPanel = ExpertPanel::findByAffiliationId($gcepID);
-        if($newExpertPanel) {
-            $this->curation->assignExpertPanel($newExpertPanel->id, Carbon::now())->save();
-
-            if ($this->gciMessage->hasContentNotes()) {
-                $job = new AddNote(
-                    subject: $this->curation, 
-                    content: 'Transferred from Test GCEP 2 to Test GCEP 1.',
-                    topic: 'curation transfer (via GCI)',
-                    author: null
-                );
-
-                dispatch($job);
-            }
-        } else { 
-            Log::warning('GCI transfer: ExpertPanel not found for affiliation id, possibly related to GT-83', [
-                'gcep_id'    => $gcepID,
-                'curation_uuid'=> $this->curation->uuid ?? null,
-                'gdm_uuid'   => $this->gciMessage->uuid ?? null,
-            ]);
-        }
-        
-    }
-
-    private function updateDisease()
-    {
-
-    }
-    
-
     /**
      * gene_validity_events message sets status to 'gdm_transfered' and 'disease_changed'
      * for those two event types.  We don't have to set the curation status to either of those
@@ -179,9 +182,6 @@ class UpdateCurationFromGeneValidityMessage implements ShouldQueue, GeneValidity
         } catch (GciSyncException $e) {
             report($e);
         }
-     }
-    
-    
-    
-    
+    }
 }
+
