@@ -9,7 +9,7 @@ use App\Rationale;
 use App\ExpertPanel;
 use App\CurationType;
 use App\CurationStatus;
-use App\Clients\OmimClient;
+use App\Contracts\OmimClient;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use App\Events\Curation\Created;
@@ -53,7 +53,7 @@ class BulkCurationProcessor
         $this->rationales = Rationale::all();
         $this->panels = ExpertPanel::all();
         $this->validationErrors = collect();
-        $this->omim = new OmimClient();
+        $this->omim = app(OmimClient::class);
 
         $this->statuses = CurationStatus::all()->keyBy('id');
     }

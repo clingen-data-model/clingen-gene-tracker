@@ -2,7 +2,6 @@
 
 namespace App\Rules;
 
-use App\Clients\OmimClient;
 use App\Contracts\OmimClient as OmimClientContract;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Validation\Rule;
@@ -15,9 +14,9 @@ class ValidOmimId implements Rule
      *
      * @return void
      */
-    public function __construct(OmimClientContract $omimClient = null)
+    public function __construct(?OmimClientContract $omimClient = null)
     {
-        $this->omim = ($omimClient) ? $omimClient : new OmimClient();
+        $this->omim = $omimClient ?? app(OmimClientContract::class);
     }
 
     /**

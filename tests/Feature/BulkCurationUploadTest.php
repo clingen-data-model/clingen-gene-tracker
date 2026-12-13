@@ -8,6 +8,7 @@ use App\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
+use Tests\Traits\FakesOmimClient;
 
 /**
  * @group bulk-curations
@@ -17,12 +18,14 @@ use Tests\TestCase;
 class BulkCurationUploadTest extends TestCase
 {
     use DatabaseTransactions;
+    use FakesOmimClient;
     protected $fakeCurationSavedEvent = false;
     private $user, $expertPanel;
 
     public function setUp(): void
     {
         parent::setUp();
+        $this->fakeOmimClient();
         $this->user = factory(User::class)->create();
         $this->expertPanel = factory(ExpertPanel::class)->create();
         $this->expertPanel->users()->attach([$this->user->id => ['is_coordinator' => 1]]);
