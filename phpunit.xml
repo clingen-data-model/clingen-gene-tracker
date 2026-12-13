@@ -17,6 +17,7 @@
     <env name="LOG_CHANNEL" value="test"/>
     <env name="RECORD_COMMAND_RESOURCE_USAGE" value="false"/>
     <env name="DX_ENABLE_PUSH" value="false"/>
+    <env name="OMIM_API_KEY" value="test-omim-key" force="true"/>
   </php>
   <source>
     <include>

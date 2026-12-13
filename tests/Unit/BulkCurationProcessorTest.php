@@ -7,12 +7,9 @@ use App\User;
 use App\Curation;
 use App\Phenotype;
 use Tests\TestCase;
+use Tests\Traits\FakesOmimClient;
 use App\ExpertPanel;
-use App\Clients\OmimClient;
-use App\Clients\Omim\OmimEntry;
-use App\Clients\Omim\OmimEntryContract;
 use App\Services\BulkCurationProcessor;
-use App\Contracts\OmimClient as OmimClientContract;
 use App\Exceptions\BulkUploads\InvalidFileException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 
@@ -23,6 +20,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 class BulkCurationProcessorTest extends TestCase
 {
     use DatabaseTransactions;
+    use FakesOmimClient;
     private $user, $ep, $data, $phenotype;
 
     public function setUp(): void
@@ -35,16 +33,7 @@ class BulkCurationProcessorTest extends TestCase
         $this->ep = factory(ExpertPanel::class)->create([]);
         $this->phenotype = factory(Phenotype::class)->create(['mim_number' => 605724]);
 
-        app()->instance(OmimClient::class, new class extends OmimClient {
-            public function geneSymbolisValid($symbol) 
-            {
-                return true;
-            }
-            public function getEntry($id): OmimEntryContract 
-            {
-                return new OmimEntry(json_decode(file_get_contents(base_path('tests/files/omim_api/entry_response.json')))->omim->entryList[0]->entry);;
-            }
-        });
+        $this->fakeOmimClient();
         $this->data = [
             'gene_symbol' => 'BRCA1',
             'curator_email' => 'sirs@unc.edu',
@@ -94,6 +83,8 @@ class BulkCurationProcessorTest extends TestCase
     public function returns_validation_errors_if_file_has_invalid_rows()
     {
         \DB::table('curations')->delete();
+        $this->fakeOmimClient(invalidMimNumbers: [18329238]);
+        $this->svc = new BulkCurationProcessor();
 
         try {
             $this->svc->processFile(base_path('tests/files/bulk_curation_upload_bad.xlsx'), 1);
@@ -227,10 +218,8 @@ class BulkCurationProcessorTest extends TestCase
     {
         $this->assertTrue($this->svc->rowIsValid($this->data));
 
-        $omimClientMock = Mockery::mock(OmimClientContract::class)->shouldIgnoreMissing();
-        $omimClientMock->shouldReceive(['getEntry' => false]);
-
-        app()->instance(OmimClient::class, $omimClientMock);
+        $this->fakeOmimClient(invalidMimNumbers: [12983, 'Bobs yer uncle']);
+        $this->svc = new BulkCurationProcessor();
 
         $this->data['omim_id_1'] = 12983;
         $this->assertFalse($this->svc->rowIsValid($this->data));
@@ -247,11 +236,6 @@ class BulkCurationProcessorTest extends TestCase
     {
         $this->assertTrue($this->svc->rowIsValid($this->data));
 
-        $omimClientMock = $this->createStub(OmimClient::class);
-        $omimClientMock->method('geneSymbolIsValid')
-            ->willReturn(false);
-
-        app()->instance(OmimClient::class, $omimClientMock);
         $this->data['gene_symbol'] = 'Bobs yer uncle';
         $this->assertFalse($this->svc->rowIsValid($this->data));
         $this->assertTrue($this->svc->getValidationErrors()->contains('gene_symbol', 'Bobs yer uncle is not a valid HGNC gene symbol.'));

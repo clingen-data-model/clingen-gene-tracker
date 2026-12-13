@@ -3,7 +3,10 @@
 namespace Tests\Unit\Http\Controllers\Api;
 
 use Tests\TestCase;
+use GuzzleHttp\Psr7\Response;
 use App\Clients\Omim\OmimEntry;
+use App\Contracts\OmimClient;
+use Tests\Traits\GetsOmimClient;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 /**
@@ -18,6 +21,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 class OmimControllerTest extends TestCase
 {
     use DatabaseTransactions;
+    use GetsOmimClient;
 
     private $user;
 
@@ -32,7 +36,9 @@ class OmimControllerTest extends TestCase
     #[\PHPUnit\Framework\Attributes\Test]
     public function gets_an_entity_from_omim()
     {
-        $omimEntryResponse = json_decode(file_get_contents(base_path('tests/files/omim_api/entry_response.json')));
+        $json = file_get_contents(base_path('tests/files/omim_api/entry_response.json'));
+        $this->instance(OmimClient::class, $this->getOmimClient([new Response(200, [], $json)]));
+        $omimEntryResponse = json_decode($json);
         $entry = new OmimEntry($omimEntryResponse->omim->entryList[0]->entry);
         $response = $this->actingAs($this->user, 'api')
             ->call('GET', '/api/omim/entry?mim_number=100100');
@@ -45,7 +51,9 @@ class OmimControllerTest extends TestCase
     #[\PHPUnit\Framework\Attributes\Test]
     public function searches_omim_entries()
     {
-        $omimEntryResponse = json_decode(file_get_contents(base_path('tests/files/omim_api/search_response.json')), true);
+        $json = file_get_contents(base_path('tests/files/omim_api/search_response.json'));
+        $this->instance(OmimClient::class, $this->getOmimClient([new Response(200, [], $json)]));
+        $omimEntryResponse = json_decode($json, true);
         $this->actingAs($this->user, 'api')
             ->call('GET', '/api/omim/search?search=myl2')
             ->assertJsonFragment($omimEntryResponse['omim']['searchResponse']['entryList'][0]['entry'])

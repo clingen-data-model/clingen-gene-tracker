@@ -3,6 +3,7 @@
 namespace Tests\Feature\End2End\Curations;
 
 use Tests\TestCase;
+use Tests\Traits\FakesOmimClient;
 use App\Clients\OmimClient;
 use App\Clients\Omim\OmimEntry;
 use App\Rules\ValidHgncGeneSymbol;
@@ -14,6 +15,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class CurationUpdateTest extends TestCase
 {
+    use FakesOmimClient;
+
     private $user, $panel, $curation, $rationale, $curationType;
 
     public function setUp(): void
@@ -397,6 +400,7 @@ class CurationUpdateTest extends TestCase
 
     public function isolated_phenotype_must_be_valid_mim_number_when_present()
     {
+        $this->fakeOmimClient(invalidMimNumbers: [123456]);
         $curation = $this->curation;
         $curation->update([
             'curation_type_id' => 3,
