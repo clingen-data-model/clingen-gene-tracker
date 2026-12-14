@@ -52,6 +52,7 @@ class DataExchangeServiceProvider extends ServiceProvider
 
     protected function bindInstances()
     {
+        $this->app->singleton(CurationImportOutbox::class);
         $this->app->bind(MessagePusher::class, function () {
             if (!config('dx.push-enable')) {
                 return new DisabledPusher();
@@ -84,6 +85,23 @@ class DataExchangeServiceProvider extends ServiceProvider
 
         $this->app->bind(MessageConsumer::class, function () {
             return $this->app->make(KafkaConsumer::class);
+        });
+
+        $this->app->bind('dx.gpm.consumer', function () {
+            $group = config('dx.gpm.group');
+            if (!$group || $group === config('dx.group')) {
+                throw new \RuntimeException('DX_GPM_GROUP must be set and distinct from DX_GROUP.');
+            }
+            $config = $this->app->make(KafkaConfig::class);
+            $config->setGroup($group)
+                ->set('enable.auto.commit', 'false')
+                ->set('enable.auto.offset.store', 'false')
+                ->set('auto.offset.reset', 'error');
+
+            return new KafkaConsumer(
+                new \RdKafka\KafkaConsumer($config->getConfig()),
+                $this->app->make(\Illuminate\Contracts\Events\Dispatcher::class),
+            );
         });
 
         $this->app->bind(GeneValidityCurationUpdateJob::class, UpdateCurationFromGeneValidityMessage::class);

@@ -2,19 +2,16 @@
 
 namespace Tests\Unit;
 
-use Mockery;
 use App\User;
 use App\Curation;
 use App\Phenotype;
 use Tests\TestCase;
 use App\ExpertPanel;
-use App\Clients\OmimClient;
-use App\Clients\Omim\OmimEntry;
-use App\Clients\Omim\OmimEntryContract;
 use App\Services\BulkCurationProcessor;
-use App\Contracts\OmimClient as OmimClientContract;
 use App\Exceptions\BulkUploads\InvalidFileException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use App\Clients\Omim\NullOmimEntry;
+use Tests\Support\MocksBulkUploadOmim;
 
 /**
  * @group bulk-curations
@@ -23,6 +20,8 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 class BulkCurationProcessorTest extends TestCase
 {
     use DatabaseTransactions;
+    use MocksBulkUploadOmim;
+    private $omimMock;
     private $user, $ep, $data, $phenotype;
 
     public function setUp(): void
@@ -34,17 +33,8 @@ class BulkCurationProcessorTest extends TestCase
         }
         $this->ep = factory(ExpertPanel::class)->create([]);
         $this->phenotype = factory(Phenotype::class)->create(['mim_number' => 605724]);
+        $this->createBulkUploadPhenotypes();
 
-        app()->instance(OmimClient::class, new class extends OmimClient {
-            public function geneSymbolisValid($symbol) 
-            {
-                return true;
-            }
-            public function getEntry($id): OmimEntryContract 
-            {
-                return new OmimEntry(json_decode(file_get_contents(base_path('tests/files/omim_api/entry_response.json')))->omim->entryList[0]->entry);;
-            }
-        });
         $this->data = [
             'gene_symbol' => 'BRCA1',
             'curator_email' => 'sirs@unc.edu',
@@ -85,6 +75,7 @@ class BulkCurationProcessorTest extends TestCase
             'curation_approved_date' => null,
         ];
         $this->svc = new BulkCurationProcessor();
+        $this->omimMock = $this->mockBulkUploadOmim($this->svc);
     }
 
     /**
@@ -93,6 +84,7 @@ class BulkCurationProcessorTest extends TestCase
     #[\PHPUnit\Framework\Attributes\Test]
     public function returns_validation_errors_if_file_has_invalid_rows()
     {
+        $this->omimMock->shouldReceive('getEntry')->with(18329238)->andReturn(new NullOmimEntry());
         \DB::table('curations')->delete();
 
         try {
@@ -227,10 +219,8 @@ class BulkCurationProcessorTest extends TestCase
     {
         $this->assertTrue($this->svc->rowIsValid($this->data));
 
-        $omimClientMock = Mockery::mock(OmimClientContract::class)->shouldIgnoreMissing();
-        $omimClientMock->shouldReceive(['getEntry' => false]);
-
-        app()->instance(OmimClient::class, $omimClientMock);
+        $this->omimMock->shouldReceive('getEntry')->with(12983)->andReturn(new NullOmimEntry());
+        $this->omimMock->shouldReceive('getEntry')->with('Bobs yer uncle')->andReturn(new NullOmimEntry());
 
         $this->data['omim_id_1'] = 12983;
         $this->assertFalse($this->svc->rowIsValid($this->data));
@@ -247,14 +237,9 @@ class BulkCurationProcessorTest extends TestCase
     {
         $this->assertTrue($this->svc->rowIsValid($this->data));
 
-        $omimClientMock = $this->createStub(OmimClient::class);
-        $omimClientMock->method('geneSymbolIsValid')
-            ->willReturn(false);
-
-        app()->instance(OmimClient::class, $omimClientMock);
         $this->data['gene_symbol'] = 'Bobs yer uncle';
         $this->assertFalse($this->svc->rowIsValid($this->data));
-        $this->assertTrue($this->svc->getValidationErrors()->contains('gene_symbol', 'Bobs yer uncle is not a valid HGNC gene symbol.'));
+        $this->assertSame('Bobs yer uncle is not a valid HGNC gene symbol.', $this->svc->getValidationErrors()->get(0)['gene_symbol']);
     }
 
     /**
@@ -288,6 +273,44 @@ class BulkCurationProcessorTest extends TestCase
         } catch (InvalidFileException $e) {
             $this->assertEquals(1, count($e->getValidationErrors()));
             $this->assertEquals(0, \DB::table('curations')->count());
+        }
+    }
+
+    public function test_file_transactions_roll_back_unexpected_creation_failures(): void
+    {
+        \DB::table('curations')->delete();
+        $level = \DB::transactionLevel();
+        $created = 0;
+        \Event::listen(\App\Events\Curation\Created::class, function () use (&$created) {
+            if (++$created === 2) {
+                throw new \RuntimeException('Second row failed');
+            }
+        });
+        foreach (['processFile', 'processWithDuplicates'] as $method) {
+            $created = 0;
+            config(['app.bulk_uploading' => false]);
+            try {
+                $this->svc->$method(base_path('tests/files/bulk_curation_upload_good.xlsx'), $this->ep->id);
+                $this->fail('Expected second row to fail.');
+            } catch (\RuntimeException $e) {
+                $this->assertSame('Second row failed', $e->getMessage());
+            }
+            $this->assertSame(2, $created);
+            $this->assertSame(0, Curation::count());
+            $this->assertSame($level, \DB::transactionLevel());
+            $this->assertFalse(config('app.bulk_uploading'));
+        }
+    }
+
+    public function test_row_with_unknown_local_phenotype_does_not_leave_partial_curation(): void
+    {
+        $before = Curation::count();
+        $this->data['omim_id_1'] = -1;
+        try {
+            $this->svc->processRow($this->data, $this->ep->id);
+            $this->fail('Expected invalid local phenotype.');
+        } catch (\App\Exceptions\BulkUploads\InvalidRowException $e) {
+            $this->assertSame($before, Curation::count());
         }
     }
     

@@ -37,6 +37,17 @@ class KafkaConsumer implements MessageConsumer
         }
     }
 
+    public function acknowledge($message): void
+    {
+        try {
+            $this->kafkaConsumer->commit($message);
+        } catch (\Throwable $e) {
+            // Do not allow the legacy StreamingServiceException catch to skip
+            // past an unacknowledged message and commit a later offset.
+            throw new \RuntimeException('Kafka acknowledgment failed; consumption stopped.', 0, $e);
+        }
+    }
+
     /**
      * Add a topic to consume
      *

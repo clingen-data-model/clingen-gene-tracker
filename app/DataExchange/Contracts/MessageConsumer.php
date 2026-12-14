@@ -5,6 +5,9 @@ namespace App\DataExchange\Contracts;
 
 interface MessageConsumer
 {
+    /** Explicitly acknowledge a durably stored message; opt-in for GPM only. */
+    public function acknowledge($message): void;
+
     /**
      * sets a topic
      *

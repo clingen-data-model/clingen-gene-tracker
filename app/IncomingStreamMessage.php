@@ -14,11 +14,19 @@ class IncomingStreamMessage extends Model
         'gdm_uuid',
         'offset',
         'timestamp',
-        'key'
+        'key',
+        'source', 'raw_payload_base64', 'event_type', 'processing_state',
+        'processing_attempts', 'last_attempt_at', 'processed_at',
+        'processing_error', 'processing_result', 'approval_key',
+        'approval_fingerprint', 'canonical_approval_key',
     ];
 
     protected $casts = [
-        'payload' => 'object'
+        'payload' => 'object',
+        'processing_result' => 'array',
+        'processing_attempts' => 'integer',
+        'last_attempt_at' => 'datetime',
+        'processed_at' => 'datetime',
     ];
 
     public static function boot()

@@ -50,6 +50,11 @@ class Kernel extends ConsoleKernel
                 ->withoutOverlapping();
             $schedule->command('dx:consume-mondo')
                 ->weekly()->mondays()->at('5:10');
+            if (config('dx.gpm.consume', false)) {
+                $schedule->command('dx:consume-gpm')
+                    ->everyTenMinutes()
+                    ->withoutOverlapping();
+            }
         }
 
         $schedule->command('notifications:delete-duplicates')

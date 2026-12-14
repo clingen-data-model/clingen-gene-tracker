@@ -53,16 +53,16 @@ class SetOwner
     }
 
     /** Initial ownership is not a transfer, even while the created model is dirty. */
-    public static function initialize(Curation $curation): void
+    public static function initialize(Curation $curation, \DateTimeInterface|string|null $startDate = null): void
     {
-        DB::transaction(function () use ($curation) {
+        DB::transaction(function () use ($curation, $startDate) {
             $persisted = Curation::whereKey($curation->id)->lockForUpdate()->firstOrFail();
             // Do not replay initialization over existing history or a later owner.
             if ($persisted->expert_panel_id != $curation->expert_panel_id
                 || $persisted->expertPanels()->exists()) return;
 
             $persisted->expertPanels()->attach($persisted->expert_panel_id, [
-                'start_date' => $persisted->created_at,
+                'start_date' => $startDate === null ? $persisted->created_at : Carbon::parse($startDate)->toDateString(),
                 'end_date' => null,
             ]);
         });

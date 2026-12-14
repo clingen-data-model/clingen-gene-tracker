@@ -7,6 +7,13 @@ use App\DataExchange\Contracts\MessageConsumer;
 class TestConsumer implements MessageConsumer
 {
     public $messages = [];
+    public $topics = [];
+    public $acknowledged = [];
+
+    public function acknowledge($message): void
+    {
+        $this->acknowledged[] = $message;
+    }
 
     public function __construct(array $messages = [])
     {
@@ -20,6 +27,7 @@ class TestConsumer implements MessageConsumer
 
     public function addTopic(String $topic): MessageConsumer
     {
+        $this->topics = array_values(array_unique([...$this->topics, $topic]));
         return $this;
     }
 

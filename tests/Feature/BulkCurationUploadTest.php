@@ -8,6 +8,8 @@ use App\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
+use App\Services\BulkCurationProcessor;
+use Tests\Support\MocksBulkUploadOmim;
 
 /**
  * @group bulk-curations
@@ -17,12 +19,17 @@ use Tests\TestCase;
 class BulkCurationUploadTest extends TestCase
 {
     use DatabaseTransactions;
+    use MocksBulkUploadOmim;
     protected $fakeCurationSavedEvent = false;
     private $user, $expertPanel;
 
     public function setUp(): void
     {
         parent::setUp();
+        $this->createBulkUploadPhenotypes();
+        $processor = new BulkCurationProcessor();
+        $this->mockBulkUploadOmim($processor);
+        $this->instance(BulkCurationProcessor::class, $processor);
         $this->user = factory(User::class)->create();
         $this->expertPanel = factory(ExpertPanel::class)->create();
         $this->expertPanel->users()->attach([$this->user->id => ['is_coordinator' => 1]]);
@@ -68,6 +75,11 @@ class BulkCurationUploadTest extends TestCase
             ->assertOk();
 
         $this->assertEquals(3, \DB::table('curations')->count());
+        foreach (Curation::all() as $curation) {
+            $this->assertGreaterThan(0, $curation->phenotypes()->count());
+            $this->assertGreaterThan(0, $curation->statuses()->count());
+            $this->assertSame(0, $curation->expertPanels()->count());
+        }
     }
 
     /**

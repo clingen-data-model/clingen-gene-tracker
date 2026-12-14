@@ -31,6 +31,7 @@ class MakeCurationCreatedStreamMessage
      */
     public function handle(Created $event)
     {
+        if (app(\App\DataExchange\CurationImportOutbox::class)->capture($event->curation, 'created')) return;
         \Bus::dispatch(new CreatePrecurationStreamMessage($event->curation, 'created'));
     }
 }

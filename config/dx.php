@@ -38,13 +38,21 @@ return [
      */
     'consume' => env('DX_CONSUME', true),
 
+    'gpm' => [
+        'consume' => env('DX_CONSUME_GPM', false),
+        'import' => env('DX_IMPORT_GPM', false),
+        // Must be provisioned separately; never share GCI/MONDO offsets.
+        'group' => env('DX_GPM_GROUP'),
+    ],
+
     /**
      * Topics that this application consumes (incoming) or to which it produces (outgoing)
      */
     'topics' => [
         'incoming' => [
             'gene-validity-events' => env('DX_INCOMING_GCI', 'gene_validity_events'),
-            'mondo-notifications' => env('DX_INCOMING_MONDO', 'mondo-notifications')
+            'mondo-notifications' => env('DX_INCOMING_MONDO', 'mondo-notifications'),
+            'gpm-general-events' => env('DX_INCOMING_GPM', 'gpm-general-events'),
         ],
         'outgoing' => [
             'precuration-events' => env('DX_OUTGOING_PRECURATION', 'gt-precuration-events'),

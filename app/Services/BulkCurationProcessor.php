@@ -8,22 +8,15 @@ use App\Phenotype;
 use App\Rationale;
 use App\ExpertPanel;
 use App\CurationType;
-use App\CurationStatus;
 use App\Clients\OmimClient;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
-use App\Events\Curation\Created;
-use App\Jobs\Curations\AddStatus;
 use App\Rules\ValidHgncGeneSymbol;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\Event;
-use App\Jobs\Curations\SyncPhenotypes;
 use GuzzleHttp\Exception\ClientException;
 use App\Exceptions\DuplicateBulkCurationException;
 use App\Exceptions\BulkUploads\InvalidRowException;
 use App\Exceptions\BulkUploads\InvalidFileException;
-use App\Jobs\Curations\CreatePrecurationStreamMessage;
 use Box\Spout\Reader\Common\Creator\ReaderEntityFactory;
 
 class BulkCurationProcessor
@@ -43,7 +36,6 @@ class BulkCurationProcessor
     public $panels;
     protected $validationErrors;
     protected $omim;
-    private $statuses;
     private $duplicates;
 
     public function __construct()
@@ -54,8 +46,6 @@ class BulkCurationProcessor
         $this->panels = ExpertPanel::all();
         $this->validationErrors = collect();
         $this->omim = new OmimClient();
-
-        $this->statuses = CurationStatus::all()->keyBy('id');
     }
 
     public function getValidationErrors()
@@ -69,33 +59,31 @@ class BulkCurationProcessor
 
         $reader = ReaderEntityFactory::createXLSXReader();
         $reader->open($path);
-        $newCurations = collect();
-
-        if (!$this->fileIsValid($reader)) {
-            throw new InvalidFileException($this->validationErrors);
-        }
-        
-        DB::beginTransaction();
-
-        foreach ($reader->getSheetIterator() as $sheet) {
-            if ($sheet->getName() === 'Curations') {
-                if (!$this->sheetIsValid($sheet)) {
-                    DB::rollBack();
-                    throw new InvalidFileException($this->validationErrors);
-                }
-
-                if ($this->sheetHasDuplicates($sheet)) {
-                    DB::rollBack();
-                    throw new DuplicateBulkCurationException($this->duplicates);
-                }
-
-                $newCurations = $this->handleSheet($sheet, $expertPanelId);
+        try {
+            if (!$this->fileIsValid($reader)) {
+                throw new InvalidFileException($this->validationErrors);
             }
+
+            return DB::transaction(function () use ($reader, $expertPanelId) {
+                $newCurations = collect();
+                foreach ($reader->getSheetIterator() as $sheet) {
+                    if ($sheet->getName() === 'Curations') {
+                        if (!$this->sheetIsValid($sheet)) {
+                            throw new InvalidFileException($this->validationErrors);
+                        }
+                        ExpertPanel::whereKey($expertPanelId)->lockForUpdate()->firstOrFail();
+                        if ($this->sheetHasDuplicates($sheet)) {
+                            throw new DuplicateBulkCurationException($this->duplicates);
+                        }
+                        $newCurations = $this->handleSheet($sheet, $expertPanelId);
+                    }
+                }
+
+                return $newCurations;
+            });
+        } finally {
+            $reader->close();
         }
-
-        DB::commit();
-
-        return $newCurations;
     }
 
     private function sheetHasDuplicates($sheet)
@@ -110,6 +98,7 @@ class BulkCurationProcessor
         $duplicates = Curation::select('id', 'gene_symbol', 'hgnc_id', 'expert_panel_id', 'mondo_id', 'created_at', 'updated_at')
                                 ->with('expertPanel', 'phenotypes', 'curationStatuses')
                                 ->whereIn('gene_symbol', $genes->keys())
+                                ->lockForUpdate()
                                 ->get();
 
         if ($duplicates->count() > 0) {
@@ -125,25 +114,27 @@ class BulkCurationProcessor
     {
         ini_set('max_execution_time', '360');
 
-        DB::beginTransaction();
-
         $reader = ReaderEntityFactory::createXLSXReader();
         $reader->open($path);
-        $newCurations = collect();
-        foreach ($reader->getSheetIterator() as $sheet) {
-            if ($sheet->getName() === 'Curations') {
-                $newCurations = $this->handleSheet($sheet, $expertPanelId);
-            }
+        try {
+            return DB::transaction(function () use ($reader, $expertPanelId) {
+                ExpertPanel::whereKey($expertPanelId)->lockForUpdate()->firstOrFail();
+                $newCurations = collect();
+                foreach ($reader->getSheetIterator() as $sheet) {
+                    if ($sheet->getName() === 'Curations') {
+                        $newCurations = $this->handleSheet($sheet, $expertPanelId);
+                    }
+                }
+
+                if (count($this->validationErrors) > 0) {
+                    throw new InvalidFileException($this->validationErrors);
+                }
+
+                return $newCurations;
+            });
+        } finally {
+            $reader->close();
         }
-
-        if (count($this->validationErrors) > 0) {
-            DB::rollBack();
-            throw new InvalidFileException($this->validationErrors);
-        }
-
-        DB::commit();
-
-        return $newCurations;
     }
 
     private function fileIsValid($reader)
@@ -223,14 +214,10 @@ class BulkCurationProcessor
 
     public function processRow($rowData, $expertPanelId, $rowNum = 0)
     {
-        config(['app.bulk_uploading' => true]);
-
         $curator = $this->users->firstWhere('email', $rowData['curator_email']);
         $curationTypes = $this->curationTypes->firstWhere('name', $rowData['curation_type']);
 
         $attributes = [
-            'gene_symbol' => $rowData['gene_symbol'],
-            'expert_panel_id' => $expertPanelId,
             'curator_id' => ($curator) ? $curator->id : null,
             'curation_type_id' => ($curationTypes) ? $curationTypes->id : null,
             'mondo_id' => $rowData['mondo_id'],
@@ -238,28 +225,22 @@ class BulkCurationProcessor
             'rationale_notes' => $rowData['rationale_notes'],
             'pmids' => $this->getPmids($rowData),
         ];
-        $curation = Curation::create($attributes);
-
-        SyncPhenotypes::dispatchSync($curation, $this->getPhenotypes($rowData));
-        $curation->rationales()->sync($this->getRationales($rowData));
-
-        // Handle date_uploaded differently because it gets autofilled to current date if
-        // not provided and not previously set
-        $uploaded_status_id = config('project.curation-statuses.uploaded');
-        if (isset($rowData['date_uploaded'])) {
-            AddStatus::dispatchSync($curation, $this->statuses->get($uploaded_status_id), $rowData['date_uploaded']);
-        }
-        if (!$curation->fresh()->statuses()->find($uploaded_status_id)) {
-            AddStatus::dispatchSync($curation, $this->statuses->get($uploaded_status_id));
-        }
-
+        $statusDates = [];
         foreach ($this->getStatusNames() as $id => $statusName) {
-            $this->addStatus($curation, $this->statuses->get($id), $statusName.'_date', $rowData);
+            if (isset($rowData[$statusName.'_date'])) {
+                $statusDates[$id] = $rowData[$statusName.'_date'];
+            }
         }
 
-        config(['app.bulk_uploading' => false]);
-
-        return $curation;
+        return app(CurationCreator::class)->create(
+            panel: $expertPanelId,
+            gene: $rowData['gene_symbol'],
+            uploadDate: $rowData['date_uploaded'] ?? null,
+            attributes: $attributes,
+            phenotypeIds: $this->getPhenotypes($rowData),
+            rationaleIds: $this->getRationales($rowData),
+            statusDates: $statusDates,
+        );
     }
 
     public function getStatusNames()
@@ -270,13 +251,6 @@ class BulkCurationProcessor
             },
             array_flip(config('project.curation-statuses'))
         );
-    }
-
-    private function addStatus($curation, $status, $dateName, $row)
-    {
-        if (isset($row[$dateName])) {
-            AddStatus::dispatchSync($curation, $status, $row[$dateName]);
-        }
     }
 
     private function getPmids($rowData)

@@ -1,0 +1,1485 @@
+{
+  "event_type": "gcep_final_approval",
+  "schema_version": "2.0.2",
+  "data": {
+    "date_approved": "2026-11-23T05:00:00.000000Z",
+    "group": {
+      "uuid": "80a5764f-2ba6-41c6-814f-0a230442f943",
+      "affiliation_id": "9900401",
+      "type": "gcep",
+      "status": "applying"
+    },
+    "scope": {
+      "genes": [
+        {
+          "hgnc_id": 991000,
+          "gene_symbol": "GPMTEST0"
+        },
+        {
+          "hgnc_id": 991001,
+          "gene_symbol": "GPMTEST1"
+        },
+        {
+          "hgnc_id": 991002,
+          "gene_symbol": "GPMTEST2"
+        },
+        {
+          "hgnc_id": 991003,
+          "gene_symbol": "GPMTEST3"
+        },
+        {
+          "hgnc_id": 991004,
+          "gene_symbol": "GPMTEST4"
+        },
+        {
+          "hgnc_id": 991005,
+          "gene_symbol": "GPMTEST5"
+        },
+        {
+          "hgnc_id": 991006,
+          "gene_symbol": "GPMTEST6"
+        },
+        {
+          "hgnc_id": 991007,
+          "gene_symbol": "GPMTEST7"
+        },
+        {
+          "hgnc_id": 991008,
+          "gene_symbol": "GPMTEST8"
+        },
+        {
+          "hgnc_id": 991009,
+          "gene_symbol": "GPMTEST9"
+        },
+        {
+          "hgnc_id": 991010,
+          "gene_symbol": "GPMTEST10"
+        },
+        {
+          "hgnc_id": 991011,
+          "gene_symbol": "GPMTEST11"
+        },
+        {
+          "hgnc_id": 991012,
+          "gene_symbol": "GPMTEST12"
+        },
+        {
+          "hgnc_id": 991013,
+          "gene_symbol": "GPMTEST13"
+        },
+        {
+          "hgnc_id": 991014,
+          "gene_symbol": "GPMTEST14"
+        },
+        {
+          "hgnc_id": 991015,
+          "gene_symbol": "GPMTEST15"
+        },
+        {
+          "hgnc_id": 991016,
+          "gene_symbol": "GPMTEST16"
+        },
+        {
+          "hgnc_id": 991017,
+          "gene_symbol": "GPMTEST17"
+        },
+        {
+          "hgnc_id": 991018,
+          "gene_symbol": "GPMTEST18"
+        },
+        {
+          "hgnc_id": 991019,
+          "gene_symbol": "GPMTEST19"
+        },
+        {
+          "hgnc_id": 991020,
+          "gene_symbol": "GPMTEST20"
+        },
+        {
+          "hgnc_id": 991021,
+          "gene_symbol": "GPMTEST21"
+        },
+        {
+          "hgnc_id": 991022,
+          "gene_symbol": "GPMTEST22"
+        },
+        {
+          "hgnc_id": 991023,
+          "gene_symbol": "GPMTEST23"
+        },
+        {
+          "hgnc_id": 991024,
+          "gene_symbol": "GPMTEST24"
+        },
+        {
+          "hgnc_id": 991025,
+          "gene_symbol": "GPMTEST25"
+        },
+        {
+          "hgnc_id": 991026,
+          "gene_symbol": "GPMTEST26"
+        },
+        {
+          "hgnc_id": 991027,
+          "gene_symbol": "GPMTEST27"
+        },
+        {
+          "hgnc_id": 991028,
+          "gene_symbol": "GPMTEST28"
+        },
+        {
+          "hgnc_id": 991029,
+          "gene_symbol": "GPMTEST29"
+        },
+        {
+          "hgnc_id": 991030,
+          "gene_symbol": "GPMTEST30"
+        },
+        {
+          "hgnc_id": 991031,
+          "gene_symbol": "GPMTEST31"
+        },
+        {
+          "hgnc_id": 991032,
+          "gene_symbol": "GPMTEST32"
+        },
+        {
+          "hgnc_id": 991033,
+          "gene_symbol": "GPMTEST33"
+        },
+        {
+          "hgnc_id": 991034,
+          "gene_symbol": "GPMTEST34"
+        },
+        {
+          "hgnc_id": 991035,
+          "gene_symbol": "GPMTEST35"
+        },
+        {
+          "hgnc_id": 991036,
+          "gene_symbol": "GPMTEST36"
+        },
+        {
+          "hgnc_id": 991037,
+          "gene_symbol": "GPMTEST37"
+        },
+        {
+          "hgnc_id": 991038,
+          "gene_symbol": "GPMTEST38"
+        },
+        {
+          "hgnc_id": 991039,
+          "gene_symbol": "GPMTEST39"
+        },
+        {
+          "hgnc_id": 991040,
+          "gene_symbol": "GPMTEST40"
+        },
+        {
+          "hgnc_id": 991041,
+          "gene_symbol": "GPMTEST41"
+        },
+        {
+          "hgnc_id": 991042,
+          "gene_symbol": "GPMTEST42"
+        },
+        {
+          "hgnc_id": 991043,
+          "gene_symbol": "GPMTEST43"
+        },
+        {
+          "hgnc_id": 991044,
+          "gene_symbol": "GPMTEST44"
+        },
+        {
+          "hgnc_id": 991045,
+          "gene_symbol": "GPMTEST45"
+        },
+        {
+          "hgnc_id": 991046,
+          "gene_symbol": "GPMTEST46"
+        },
+        {
+          "hgnc_id": 991047,
+          "gene_symbol": "GPMTEST47"
+        },
+        {
+          "hgnc_id": 991048,
+          "gene_symbol": "GPMTEST48"
+        },
+        {
+          "hgnc_id": 991049,
+          "gene_symbol": "GPMTEST49"
+        },
+        {
+          "hgnc_id": 991050,
+          "gene_symbol": "GPMTEST50"
+        },
+        {
+          "hgnc_id": 991051,
+          "gene_symbol": "GPMTEST51"
+        },
+        {
+          "hgnc_id": 991052,
+          "gene_symbol": "GPMTEST52"
+        },
+        {
+          "hgnc_id": 991053,
+          "gene_symbol": "GPMTEST53"
+        },
+        {
+          "hgnc_id": 991054,
+          "gene_symbol": "GPMTEST54"
+        },
+        {
+          "hgnc_id": 991055,
+          "gene_symbol": "GPMTEST55"
+        },
+        {
+          "hgnc_id": 991056,
+          "gene_symbol": "GPMTEST56"
+        },
+        {
+          "hgnc_id": 991057,
+          "gene_symbol": "GPMTEST57"
+        },
+        {
+          "hgnc_id": 991058,
+          "gene_symbol": "GPMTEST58"
+        },
+        {
+          "hgnc_id": 991059,
+          "gene_symbol": "GPMTEST59"
+        },
+        {
+          "hgnc_id": 991060,
+          "gene_symbol": "GPMTEST60"
+        },
+        {
+          "hgnc_id": 991061,
+          "gene_symbol": "GPMTEST61"
+        },
+        {
+          "hgnc_id": 991062,
+          "gene_symbol": "GPMTEST62"
+        },
+        {
+          "hgnc_id": 991063,
+          "gene_symbol": "GPMTEST63"
+        },
+        {
+          "hgnc_id": 991064,
+          "gene_symbol": "GPMTEST64"
+        },
+        {
+          "hgnc_id": 991065,
+          "gene_symbol": "GPMTEST65"
+        },
+        {
+          "hgnc_id": 991066,
+          "gene_symbol": "GPMTEST66"
+        },
+        {
+          "hgnc_id": 991067,
+          "gene_symbol": "GPMTEST67"
+        },
+        {
+          "hgnc_id": 991068,
+          "gene_symbol": "GPMTEST68"
+        },
+        {
+          "hgnc_id": 991069,
+          "gene_symbol": "GPMTEST69"
+        },
+        {
+          "hgnc_id": 991070,
+          "gene_symbol": "GPMTEST70"
+        },
+        {
+          "hgnc_id": 991071,
+          "gene_symbol": "GPMTEST71"
+        },
+        {
+          "hgnc_id": 991072,
+          "gene_symbol": "GPMTEST72"
+        },
+        {
+          "hgnc_id": 991073,
+          "gene_symbol": "GPMTEST73"
+        },
+        {
+          "hgnc_id": 991074,
+          "gene_symbol": "GPMTEST74"
+        },
+        {
+          "hgnc_id": 991075,
+          "gene_symbol": "GPMTEST75"
+        },
+        {
+          "hgnc_id": 991076,
+          "gene_symbol": "GPMTEST76"
+        },
+        {
+          "hgnc_id": 991077,
+          "gene_symbol": "GPMTEST77"
+        },
+        {
+          "hgnc_id": 991078,
+          "gene_symbol": "GPMTEST78"
+        },
+        {
+          "hgnc_id": 991079,
+          "gene_symbol": "GPMTEST79"
+        },
+        {
+          "hgnc_id": 991080,
+          "gene_symbol": "GPMTEST80"
+        },
+        {
+          "hgnc_id": 991081,
+          "gene_symbol": "GPMTEST81"
+        },
+        {
+          "hgnc_id": 991082,
+          "gene_symbol": "GPMTEST82"
+        },
+        {
+          "hgnc_id": 991083,
+          "gene_symbol": "GPMTEST83"
+        },
+        {
+          "hgnc_id": 991084,
+          "gene_symbol": "GPMTEST84"
+        },
+        {
+          "hgnc_id": 991085,
+          "gene_symbol": "GPMTEST85"
+        },
+        {
+          "hgnc_id": 991086,
+          "gene_symbol": "GPMTEST86"
+        },
+        {
+          "hgnc_id": 991087,
+          "gene_symbol": "GPMTEST87"
+        },
+        {
+          "hgnc_id": 991088,
+          "gene_symbol": "GPMTEST88"
+        },
+        {
+          "hgnc_id": 991089,
+          "gene_symbol": "GPMTEST89"
+        },
+        {
+          "hgnc_id": 991090,
+          "gene_symbol": "GPMTEST90"
+        },
+        {
+          "hgnc_id": 991091,
+          "gene_symbol": "GPMTEST91"
+        },
+        {
+          "hgnc_id": 991092,
+          "gene_symbol": "GPMTEST92"
+        },
+        {
+          "hgnc_id": 991093,
+          "gene_symbol": "GPMTEST93"
+        },
+        {
+          "hgnc_id": 991094,
+          "gene_symbol": "GPMTEST94"
+        },
+        {
+          "hgnc_id": 991095,
+          "gene_symbol": "GPMTEST95"
+        },
+        {
+          "hgnc_id": 991096,
+          "gene_symbol": "GPMTEST96"
+        },
+        {
+          "hgnc_id": 991097,
+          "gene_symbol": "GPMTEST97"
+        },
+        {
+          "hgnc_id": 991098,
+          "gene_symbol": "GPMTEST98"
+        },
+        {
+          "hgnc_id": 991099,
+          "gene_symbol": "GPMTEST99"
+        },
+        {
+          "hgnc_id": 991100,
+          "gene_symbol": "GPMTEST100"
+        },
+        {
+          "hgnc_id": 991101,
+          "gene_symbol": "GPMTEST101"
+        },
+        {
+          "hgnc_id": 991102,
+          "gene_symbol": "GPMTEST102"
+        },
+        {
+          "hgnc_id": 991103,
+          "gene_symbol": "GPMTEST103"
+        },
+        {
+          "hgnc_id": 991104,
+          "gene_symbol": "GPMTEST104"
+        },
+        {
+          "hgnc_id": 991105,
+          "gene_symbol": "GPMTEST105"
+        },
+        {
+          "hgnc_id": 991106,
+          "gene_symbol": "GPMTEST106"
+        },
+        {
+          "hgnc_id": 991107,
+          "gene_symbol": "GPMTEST107"
+        },
+        {
+          "hgnc_id": 991108,
+          "gene_symbol": "GPMTEST108"
+        },
+        {
+          "hgnc_id": 991109,
+          "gene_symbol": "GPMTEST109"
+        },
+        {
+          "hgnc_id": 991110,
+          "gene_symbol": "GPMTEST110"
+        },
+        {
+          "hgnc_id": 991111,
+          "gene_symbol": "GPMTEST111"
+        },
+        {
+          "hgnc_id": 991112,
+          "gene_symbol": "GPMTEST112"
+        },
+        {
+          "hgnc_id": 991113,
+          "gene_symbol": "GPMTEST113"
+        },
+        {
+          "hgnc_id": 991114,
+          "gene_symbol": "GPMTEST114"
+        },
+        {
+          "hgnc_id": 991115,
+          "gene_symbol": "GPMTEST115"
+        },
+        {
+          "hgnc_id": 991116,
+          "gene_symbol": "GPMTEST116"
+        },
+        {
+          "hgnc_id": 991117,
+          "gene_symbol": "GPMTEST117"
+        },
+        {
+          "hgnc_id": 991118,
+          "gene_symbol": "GPMTEST118"
+        },
+        {
+          "hgnc_id": 991119,
+          "gene_symbol": "GPMTEST119"
+        },
+        {
+          "hgnc_id": 991120,
+          "gene_symbol": "GPMTEST120"
+        },
+        {
+          "hgnc_id": 991121,
+          "gene_symbol": "GPMTEST121"
+        },
+        {
+          "hgnc_id": 991122,
+          "gene_symbol": "GPMTEST122"
+        },
+        {
+          "hgnc_id": 991123,
+          "gene_symbol": "GPMTEST123"
+        },
+        {
+          "hgnc_id": 991124,
+          "gene_symbol": "GPMTEST124"
+        },
+        {
+          "hgnc_id": 991125,
+          "gene_symbol": "GPMTEST125"
+        },
+        {
+          "hgnc_id": 991126,
+          "gene_symbol": "GPMTEST126"
+        },
+        {
+          "hgnc_id": 991127,
+          "gene_symbol": "GPMTEST127"
+        },
+        {
+          "hgnc_id": 991128,
+          "gene_symbol": "GPMTEST128"
+        },
+        {
+          "hgnc_id": 991129,
+          "gene_symbol": "GPMTEST129"
+        },
+        {
+          "hgnc_id": 991130,
+          "gene_symbol": "GPMTEST130"
+        },
+        {
+          "hgnc_id": 991131,
+          "gene_symbol": "GPMTEST131"
+        },
+        {
+          "hgnc_id": 991132,
+          "gene_symbol": "GPMTEST132"
+        },
+        {
+          "hgnc_id": 991133,
+          "gene_symbol": "GPMTEST133"
+        },
+        {
+          "hgnc_id": 991134,
+          "gene_symbol": "GPMTEST134"
+        },
+        {
+          "hgnc_id": 991135,
+          "gene_symbol": "GPMTEST135"
+        },
+        {
+          "hgnc_id": 991136,
+          "gene_symbol": "GPMTEST136"
+        },
+        {
+          "hgnc_id": 991137,
+          "gene_symbol": "GPMTEST137"
+        },
+        {
+          "hgnc_id": 991138,
+          "gene_symbol": "GPMTEST138"
+        },
+        {
+          "hgnc_id": 991139,
+          "gene_symbol": "GPMTEST139"
+        },
+        {
+          "hgnc_id": 991140,
+          "gene_symbol": "GPMTEST140"
+        },
+        {
+          "hgnc_id": 991141,
+          "gene_symbol": "GPMTEST141"
+        },
+        {
+          "hgnc_id": 991142,
+          "gene_symbol": "GPMTEST142"
+        },
+        {
+          "hgnc_id": 991143,
+          "gene_symbol": "GPMTEST143"
+        },
+        {
+          "hgnc_id": 991144,
+          "gene_symbol": "GPMTEST144"
+        },
+        {
+          "hgnc_id": 991145,
+          "gene_symbol": "GPMTEST145"
+        },
+        {
+          "hgnc_id": 991146,
+          "gene_symbol": "GPMTEST146"
+        },
+        {
+          "hgnc_id": 991147,
+          "gene_symbol": "GPMTEST147"
+        },
+        {
+          "hgnc_id": 991148,
+          "gene_symbol": "GPMTEST148"
+        },
+        {
+          "hgnc_id": 991149,
+          "gene_symbol": "GPMTEST149"
+        },
+        {
+          "hgnc_id": 991150,
+          "gene_symbol": "GPMTEST150"
+        },
+        {
+          "hgnc_id": 991151,
+          "gene_symbol": "GPMTEST151"
+        },
+        {
+          "hgnc_id": 991152,
+          "gene_symbol": "GPMTEST152"
+        },
+        {
+          "hgnc_id": 991153,
+          "gene_symbol": "GPMTEST153"
+        },
+        {
+          "hgnc_id": 991154,
+          "gene_symbol": "GPMTEST154"
+        },
+        {
+          "hgnc_id": 991155,
+          "gene_symbol": "GPMTEST155"
+        },
+        {
+          "hgnc_id": 991156,
+          "gene_symbol": "GPMTEST156"
+        },
+        {
+          "hgnc_id": 991157,
+          "gene_symbol": "GPMTEST157"
+        },
+        {
+          "hgnc_id": 991158,
+          "gene_symbol": "GPMTEST158"
+        },
+        {
+          "hgnc_id": 991159,
+          "gene_symbol": "GPMTEST159"
+        },
+        {
+          "hgnc_id": 991160,
+          "gene_symbol": "GPMTEST160"
+        },
+        {
+          "hgnc_id": 991161,
+          "gene_symbol": "GPMTEST161"
+        },
+        {
+          "hgnc_id": 991162,
+          "gene_symbol": "GPMTEST162"
+        },
+        {
+          "hgnc_id": 991163,
+          "gene_symbol": "GPMTEST163"
+        },
+        {
+          "hgnc_id": 991164,
+          "gene_symbol": "GPMTEST164"
+        },
+        {
+          "hgnc_id": 991165,
+          "gene_symbol": "GPMTEST165"
+        },
+        {
+          "hgnc_id": 991166,
+          "gene_symbol": "GPMTEST166"
+        },
+        {
+          "hgnc_id": 991167,
+          "gene_symbol": "GPMTEST167"
+        },
+        {
+          "hgnc_id": 991168,
+          "gene_symbol": "GPMTEST168"
+        },
+        {
+          "hgnc_id": 991169,
+          "gene_symbol": "GPMTEST169"
+        },
+        {
+          "hgnc_id": 991170,
+          "gene_symbol": "GPMTEST170"
+        },
+        {
+          "hgnc_id": 991171,
+          "gene_symbol": "GPMTEST171"
+        },
+        {
+          "hgnc_id": 991172,
+          "gene_symbol": "GPMTEST172"
+        },
+        {
+          "hgnc_id": 991173,
+          "gene_symbol": "GPMTEST173"
+        },
+        {
+          "hgnc_id": 991174,
+          "gene_symbol": "GPMTEST174"
+        },
+        {
+          "hgnc_id": 991175,
+          "gene_symbol": "GPMTEST175"
+        },
+        {
+          "hgnc_id": 991176,
+          "gene_symbol": "GPMTEST176"
+        },
+        {
+          "hgnc_id": 991177,
+          "gene_symbol": "GPMTEST177"
+        },
+        {
+          "hgnc_id": 991178,
+          "gene_symbol": "GPMTEST178"
+        },
+        {
+          "hgnc_id": 991179,
+          "gene_symbol": "GPMTEST179"
+        },
+        {
+          "hgnc_id": 991180,
+          "gene_symbol": "GPMTEST180"
+        },
+        {
+          "hgnc_id": 991181,
+          "gene_symbol": "GPMTEST181"
+        },
+        {
+          "hgnc_id": 991182,
+          "gene_symbol": "GPMTEST182"
+        },
+        {
+          "hgnc_id": 991183,
+          "gene_symbol": "GPMTEST183"
+        },
+        {
+          "hgnc_id": 991184,
+          "gene_symbol": "GPMTEST184"
+        },
+        {
+          "hgnc_id": 991185,
+          "gene_symbol": "GPMTEST185"
+        },
+        {
+          "hgnc_id": 991186,
+          "gene_symbol": "GPMTEST186"
+        },
+        {
+          "hgnc_id": 991187,
+          "gene_symbol": "GPMTEST187"
+        },
+        {
+          "hgnc_id": 991188,
+          "gene_symbol": "GPMTEST188"
+        },
+        {
+          "hgnc_id": 991189,
+          "gene_symbol": "GPMTEST189"
+        },
+        {
+          "hgnc_id": 991190,
+          "gene_symbol": "GPMTEST190"
+        },
+        {
+          "hgnc_id": 991191,
+          "gene_symbol": "GPMTEST191"
+        },
+        {
+          "hgnc_id": 991192,
+          "gene_symbol": "GPMTEST192"
+        },
+        {
+          "hgnc_id": 991193,
+          "gene_symbol": "GPMTEST193"
+        },
+        {
+          "hgnc_id": 991194,
+          "gene_symbol": "GPMTEST194"
+        },
+        {
+          "hgnc_id": 991195,
+          "gene_symbol": "GPMTEST195"
+        },
+        {
+          "hgnc_id": 991196,
+          "gene_symbol": "GPMTEST196"
+        },
+        {
+          "hgnc_id": 991197,
+          "gene_symbol": "GPMTEST197"
+        },
+        {
+          "hgnc_id": 991198,
+          "gene_symbol": "GPMTEST198"
+        },
+        {
+          "hgnc_id": 991199,
+          "gene_symbol": "GPMTEST199"
+        },
+        {
+          "hgnc_id": 991200,
+          "gene_symbol": "GPMTEST200"
+        },
+        {
+          "hgnc_id": 991201,
+          "gene_symbol": "GPMTEST201"
+        },
+        {
+          "hgnc_id": 991202,
+          "gene_symbol": "GPMTEST202"
+        },
+        {
+          "hgnc_id": 991203,
+          "gene_symbol": "GPMTEST203"
+        },
+        {
+          "hgnc_id": 991204,
+          "gene_symbol": "GPMTEST204"
+        },
+        {
+          "hgnc_id": 991205,
+          "gene_symbol": "GPMTEST205"
+        },
+        {
+          "hgnc_id": 991206,
+          "gene_symbol": "GPMTEST206"
+        },
+        {
+          "hgnc_id": 991207,
+          "gene_symbol": "GPMTEST207"
+        },
+        {
+          "hgnc_id": 991208,
+          "gene_symbol": "GPMTEST208"
+        },
+        {
+          "hgnc_id": 991209,
+          "gene_symbol": "GPMTEST209"
+        },
+        {
+          "hgnc_id": 991210,
+          "gene_symbol": "GPMTEST210"
+        },
+        {
+          "hgnc_id": 991211,
+          "gene_symbol": "GPMTEST211"
+        },
+        {
+          "hgnc_id": 991212,
+          "gene_symbol": "GPMTEST212"
+        },
+        {
+          "hgnc_id": 991213,
+          "gene_symbol": "GPMTEST213"
+        },
+        {
+          "hgnc_id": 991214,
+          "gene_symbol": "GPMTEST214"
+        },
+        {
+          "hgnc_id": 991215,
+          "gene_symbol": "GPMTEST215"
+        },
+        {
+          "hgnc_id": 991216,
+          "gene_symbol": "GPMTEST216"
+        },
+        {
+          "hgnc_id": 991217,
+          "gene_symbol": "GPMTEST217"
+        },
+        {
+          "hgnc_id": 991218,
+          "gene_symbol": "GPMTEST218"
+        },
+        {
+          "hgnc_id": 991219,
+          "gene_symbol": "GPMTEST219"
+        },
+        {
+          "hgnc_id": 991220,
+          "gene_symbol": "GPMTEST220"
+        },
+        {
+          "hgnc_id": 991221,
+          "gene_symbol": "GPMTEST221"
+        },
+        {
+          "hgnc_id": 991222,
+          "gene_symbol": "GPMTEST222"
+        },
+        {
+          "hgnc_id": 991223,
+          "gene_symbol": "GPMTEST223"
+        },
+        {
+          "hgnc_id": 991224,
+          "gene_symbol": "GPMTEST224"
+        },
+        {
+          "hgnc_id": 991225,
+          "gene_symbol": "GPMTEST225"
+        },
+        {
+          "hgnc_id": 991226,
+          "gene_symbol": "GPMTEST226"
+        },
+        {
+          "hgnc_id": 991227,
+          "gene_symbol": "GPMTEST227"
+        },
+        {
+          "hgnc_id": 991228,
+          "gene_symbol": "GPMTEST228"
+        },
+        {
+          "hgnc_id": 991229,
+          "gene_symbol": "GPMTEST229"
+        },
+        {
+          "hgnc_id": 991230,
+          "gene_symbol": "GPMTEST230"
+        },
+        {
+          "hgnc_id": 991231,
+          "gene_symbol": "GPMTEST231"
+        },
+        {
+          "hgnc_id": 991232,
+          "gene_symbol": "GPMTEST232"
+        },
+        {
+          "hgnc_id": 991233,
+          "gene_symbol": "GPMTEST233"
+        },
+        {
+          "hgnc_id": 991234,
+          "gene_symbol": "GPMTEST234"
+        },
+        {
+          "hgnc_id": 991235,
+          "gene_symbol": "GPMTEST235"
+        },
+        {
+          "hgnc_id": 991236,
+          "gene_symbol": "GPMTEST236"
+        },
+        {
+          "hgnc_id": 991237,
+          "gene_symbol": "GPMTEST237"
+        },
+        {
+          "hgnc_id": 991238,
+          "gene_symbol": "GPMTEST238"
+        },
+        {
+          "hgnc_id": 991239,
+          "gene_symbol": "GPMTEST239"
+        },
+        {
+          "hgnc_id": 991240,
+          "gene_symbol": "GPMTEST240"
+        },
+        {
+          "hgnc_id": 991241,
+          "gene_symbol": "GPMTEST241"
+        },
+        {
+          "hgnc_id": 991242,
+          "gene_symbol": "GPMTEST242"
+        },
+        {
+          "hgnc_id": 991243,
+          "gene_symbol": "GPMTEST243"
+        },
+        {
+          "hgnc_id": 991244,
+          "gene_symbol": "GPMTEST244"
+        },
+        {
+          "hgnc_id": 991245,
+          "gene_symbol": "GPMTEST245"
+        },
+        {
+          "hgnc_id": 991246,
+          "gene_symbol": "GPMTEST246"
+        },
+        {
+          "hgnc_id": 991247,
+          "gene_symbol": "GPMTEST247"
+        },
+        {
+          "hgnc_id": 991248,
+          "gene_symbol": "GPMTEST248"
+        },
+        {
+          "hgnc_id": 991249,
+          "gene_symbol": "GPMTEST249"
+        },
+        {
+          "hgnc_id": 991250,
+          "gene_symbol": "GPMTEST250"
+        },
+        {
+          "hgnc_id": 991251,
+          "gene_symbol": "GPMTEST251"
+        },
+        {
+          "hgnc_id": 991252,
+          "gene_symbol": "GPMTEST252"
+        },
+        {
+          "hgnc_id": 991253,
+          "gene_symbol": "GPMTEST253"
+        },
+        {
+          "hgnc_id": 991254,
+          "gene_symbol": "GPMTEST254"
+        },
+        {
+          "hgnc_id": 991255,
+          "gene_symbol": "GPMTEST255"
+        },
+        {
+          "hgnc_id": 991256,
+          "gene_symbol": "GPMTEST256"
+        },
+        {
+          "hgnc_id": 991257,
+          "gene_symbol": "GPMTEST257"
+        },
+        {
+          "hgnc_id": 991258,
+          "gene_symbol": "GPMTEST258"
+        },
+        {
+          "hgnc_id": 991259,
+          "gene_symbol": "GPMTEST259"
+        },
+        {
+          "hgnc_id": 991260,
+          "gene_symbol": "GPMTEST260"
+        },
+        {
+          "hgnc_id": 991261,
+          "gene_symbol": "GPMTEST261"
+        },
+        {
+          "hgnc_id": 991262,
+          "gene_symbol": "GPMTEST262"
+        },
+        {
+          "hgnc_id": 991263,
+          "gene_symbol": "GPMTEST263"
+        },
+        {
+          "hgnc_id": 991264,
+          "gene_symbol": "GPMTEST264"
+        },
+        {
+          "hgnc_id": 991265,
+          "gene_symbol": "GPMTEST265"
+        },
+        {
+          "hgnc_id": 991266,
+          "gene_symbol": "GPMTEST266"
+        },
+        {
+          "hgnc_id": 991267,
+          "gene_symbol": "GPMTEST267"
+        },
+        {
+          "hgnc_id": 991268,
+          "gene_symbol": "GPMTEST268"
+        },
+        {
+          "hgnc_id": 991269,
+          "gene_symbol": "GPMTEST269"
+        },
+        {
+          "hgnc_id": 991270,
+          "gene_symbol": "GPMTEST270"
+        },
+        {
+          "hgnc_id": 991271,
+          "gene_symbol": "GPMTEST271"
+        },
+        {
+          "hgnc_id": 991272,
+          "gene_symbol": "GPMTEST272"
+        },
+        {
+          "hgnc_id": 991273,
+          "gene_symbol": "GPMTEST273"
+        },
+        {
+          "hgnc_id": 991274,
+          "gene_symbol": "GPMTEST274"
+        },
+        {
+          "hgnc_id": 991275,
+          "gene_symbol": "GPMTEST275"
+        },
+        {
+          "hgnc_id": 991276,
+          "gene_symbol": "GPMTEST276"
+        },
+        {
+          "hgnc_id": 991277,
+          "gene_symbol": "GPMTEST277"
+        },
+        {
+          "hgnc_id": 991278,
+          "gene_symbol": "GPMTEST278"
+        },
+        {
+          "hgnc_id": 991279,
+          "gene_symbol": "GPMTEST279"
+        },
+        {
+          "hgnc_id": 991280,
+          "gene_symbol": "GPMTEST280"
+        },
+        {
+          "hgnc_id": 991281,
+          "gene_symbol": "GPMTEST281"
+        },
+        {
+          "hgnc_id": 991282,
+          "gene_symbol": "GPMTEST282"
+        },
+        {
+          "hgnc_id": 991283,
+          "gene_symbol": "GPMTEST283"
+        },
+        {
+          "hgnc_id": 991284,
+          "gene_symbol": "GPMTEST284"
+        },
+        {
+          "hgnc_id": 991285,
+          "gene_symbol": "GPMTEST285"
+        },
+        {
+          "hgnc_id": 991286,
+          "gene_symbol": "GPMTEST286"
+        },
+        {
+          "hgnc_id": 991287,
+          "gene_symbol": "GPMTEST287"
+        },
+        {
+          "hgnc_id": 991288,
+          "gene_symbol": "GPMTEST288"
+        },
+        {
+          "hgnc_id": 991289,
+          "gene_symbol": "GPMTEST289"
+        },
+        {
+          "hgnc_id": 991290,
+          "gene_symbol": "GPMTEST290"
+        },
+        {
+          "hgnc_id": 991291,
+          "gene_symbol": "GPMTEST291"
+        },
+        {
+          "hgnc_id": 991292,
+          "gene_symbol": "GPMTEST292"
+        },
+        {
+          "hgnc_id": 991293,
+          "gene_symbol": "GPMTEST293"
+        },
+        {
+          "hgnc_id": 991294,
+          "gene_symbol": "GPMTEST294"
+        },
+        {
+          "hgnc_id": 991295,
+          "gene_symbol": "GPMTEST295"
+        },
+        {
+          "hgnc_id": 991296,
+          "gene_symbol": "GPMTEST296"
+        },
+        {
+          "hgnc_id": 991297,
+          "gene_symbol": "GPMTEST297"
+        },
+        {
+          "hgnc_id": 991298,
+          "gene_symbol": "GPMTEST298"
+        },
+        {
+          "hgnc_id": 991299,
+          "gene_symbol": "GPMTEST299"
+        },
+        {
+          "hgnc_id": 991300,
+          "gene_symbol": "GPMTEST300"
+        },
+        {
+          "hgnc_id": 991301,
+          "gene_symbol": "GPMTEST301"
+        },
+        {
+          "hgnc_id": 991302,
+          "gene_symbol": "GPMTEST302"
+        },
+        {
+          "hgnc_id": 991303,
+          "gene_symbol": "GPMTEST303"
+        },
+        {
+          "hgnc_id": 991304,
+          "gene_symbol": "GPMTEST304"
+        },
+        {
+          "hgnc_id": 991305,
+          "gene_symbol": "GPMTEST305"
+        },
+        {
+          "hgnc_id": 991306,
+          "gene_symbol": "GPMTEST306"
+        },
+        {
+          "hgnc_id": 991307,
+          "gene_symbol": "GPMTEST307"
+        },
+        {
+          "hgnc_id": 991308,
+          "gene_symbol": "GPMTEST308"
+        },
+        {
+          "hgnc_id": 991309,
+          "gene_symbol": "GPMTEST309"
+        },
+        {
+          "hgnc_id": 991310,
+          "gene_symbol": "GPMTEST310"
+        },
+        {
+          "hgnc_id": 991311,
+          "gene_symbol": "GPMTEST311"
+        },
+        {
+          "hgnc_id": 991312,
+          "gene_symbol": "GPMTEST312"
+        },
+        {
+          "hgnc_id": 991313,
+          "gene_symbol": "GPMTEST313"
+        },
+        {
+          "hgnc_id": 991314,
+          "gene_symbol": "GPMTEST314"
+        },
+        {
+          "hgnc_id": 991315,
+          "gene_symbol": "GPMTEST315"
+        },
+        {
+          "hgnc_id": 991316,
+          "gene_symbol": "GPMTEST316"
+        },
+        {
+          "hgnc_id": 991317,
+          "gene_symbol": "GPMTEST317"
+        },
+        {
+          "hgnc_id": 991318,
+          "gene_symbol": "GPMTEST318"
+        },
+        {
+          "hgnc_id": 991319,
+          "gene_symbol": "GPMTEST319"
+        },
+        {
+          "hgnc_id": 991320,
+          "gene_symbol": "GPMTEST320"
+        },
+        {
+          "hgnc_id": 991321,
+          "gene_symbol": "GPMTEST321"
+        },
+        {
+          "hgnc_id": 991322,
+          "gene_symbol": "GPMTEST322"
+        },
+        {
+          "hgnc_id": 991323,
+          "gene_symbol": "GPMTEST323"
+        },
+        {
+          "hgnc_id": 991324,
+          "gene_symbol": "GPMTEST324"
+        },
+        {
+          "hgnc_id": 991325,
+          "gene_symbol": "GPMTEST325"
+        },
+        {
+          "hgnc_id": 991326,
+          "gene_symbol": "GPMTEST326"
+        },
+        {
+          "hgnc_id": 991327,
+          "gene_symbol": "GPMTEST327"
+        },
+        {
+          "hgnc_id": 991328,
+          "gene_symbol": "GPMTEST328"
+        },
+        {
+          "hgnc_id": 991329,
+          "gene_symbol": "GPMTEST329"
+        },
+        {
+          "hgnc_id": 991330,
+          "gene_symbol": "GPMTEST330"
+        },
+        {
+          "hgnc_id": 991331,
+          "gene_symbol": "GPMTEST331"
+        },
+        {
+          "hgnc_id": 991332,
+          "gene_symbol": "GPMTEST332"
+        },
+        {
+          "hgnc_id": 991333,
+          "gene_symbol": "GPMTEST333"
+        },
+        {
+          "hgnc_id": 991334,
+          "gene_symbol": "GPMTEST334"
+        },
+        {
+          "hgnc_id": 991335,
+          "gene_symbol": "GPMTEST335"
+        },
+        {
+          "hgnc_id": 991336,
+          "gene_symbol": "GPMTEST336"
+        },
+        {
+          "hgnc_id": 991337,
+          "gene_symbol": "GPMTEST337"
+        },
+        {
+          "hgnc_id": 991338,
+          "gene_symbol": "GPMTEST338"
+        },
+        {
+          "hgnc_id": 991339,
+          "gene_symbol": "GPMTEST339"
+        },
+        {
+          "hgnc_id": 991340,
+          "gene_symbol": "GPMTEST340"
+        },
+        {
+          "hgnc_id": 991341,
+          "gene_symbol": "GPMTEST341"
+        },
+        {
+          "hgnc_id": 991342,
+          "gene_symbol": "GPMTEST342"
+        },
+        {
+          "hgnc_id": 991343,
+          "gene_symbol": "GPMTEST343"
+        },
+        {
+          "hgnc_id": 991344,
+          "gene_symbol": "GPMTEST344"
+        },
+        {
+          "hgnc_id": 991345,
+          "gene_symbol": "GPMTEST345"
+        },
+        {
+          "hgnc_id": 991346,
+          "gene_symbol": "GPMTEST346"
+        },
+        {
+          "hgnc_id": 991347,
+          "gene_symbol": "GPMTEST347"
+        },
+        {
+          "hgnc_id": 991348,
+          "gene_symbol": "GPMTEST348"
+        },
+        {
+          "hgnc_id": 991349,
+          "gene_symbol": "GPMTEST349"
+        },
+        {
+          "hgnc_id": 991350,
+          "gene_symbol": "GPMTEST350"
+        },
+        {
+          "hgnc_id": 991351,
+          "gene_symbol": "GPMTEST351"
+        },
+        {
+          "hgnc_id": 991352,
+          "gene_symbol": "GPMTEST352"
+        },
+        {
+          "hgnc_id": 991353,
+          "gene_symbol": "GPMTEST353"
+        },
+        {
+          "hgnc_id": 991354,
+          "gene_symbol": "GPMTEST354"
+        },
+        {
+          "hgnc_id": 991355,
+          "gene_symbol": "GPMTEST355"
+        },
+        {
+          "hgnc_id": 991356,
+          "gene_symbol": "GPMTEST356"
+        },
+        {
+          "hgnc_id": 991357,
+          "gene_symbol": "GPMTEST357"
+        },
+        {
+          "hgnc_id": 991358,
+          "gene_symbol": "GPMTEST358"
+        },
+        {
+          "hgnc_id": 991359,
+          "gene_symbol": "GPMTEST359"
+        },
+        {
+          "hgnc_id": 991360,
+          "gene_symbol": "GPMTEST360"
+        },
+        {
+          "hgnc_id": 991361,
+          "gene_symbol": "GPMTEST361"
+        },
+        {
+          "hgnc_id": 991362,
+          "gene_symbol": "GPMTEST362"
+        },
+        {
+          "hgnc_id": 991363,
+          "gene_symbol": "GPMTEST363"
+        },
+        {
+          "hgnc_id": 991364,
+          "gene_symbol": "GPMTEST364"
+        },
+        {
+          "hgnc_id": 991365,
+          "gene_symbol": "GPMTEST365"
+        },
+        {
+          "hgnc_id": 991366,
+          "gene_symbol": "GPMTEST366"
+        }
+      ]
+    }
+  }
+}
