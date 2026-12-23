@@ -15,7 +15,7 @@
         "@vitejs/plugin-vue": "^6.0.8",
         "@vue/compiler-sfc": "3.5.41",
         "@vue/test-utils": "^2.4.6",
-        "axios": "^0.21.1",
+        "axios": "^0.36.0",
         "bootstrap": "5.3.8",
         "bootstrap-vue-next": "1.0.1",
         "jsdom": "^28.1.0",
